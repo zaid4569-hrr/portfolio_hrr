@@ -1,0 +1,464 @@
+import type { SiteConfig } from '../types';
+
+export const siteConfig: SiteConfig = {
+  profile: {
+    name: "Harshal Rokde",
+    title: "Computer Science Undergraduate | Cybersecurity & Tech Community Enthusiast",
+    location: "Nagpur, Maharashtra, India",
+    phone: "+91 7387553077",
+    email: "harshalrokde23@gmail.com",
+    pitch:
+      "B.Tech CSE undergraduate specializing in ethical hacking, network security auditing, and building practical defense tools.",
+    aboutBio:
+      "I am a second-year B.Tech Computer Science and Engineering student driven by a curiosity for how systems break—and how to harden them. From building multi-vendor network compliance auditors for Smart India Hackathon (SIH) 2026 to securing 2nd place at HYPERTHON 2026 with Team AstraNova and leading campus tech initiatives as GeeksforGeeks Campus Mantri, I bridge offensive security research with dependable software engineering.",
+    roles: [
+      "Cybersecurity & WAPT Learner",
+      "SOC & Endpoint Analyst",
+      "GeeksforGeeks Campus Mantri",
+      "SIH & Hackathon Builder"
+    ],
+    avatar: "/images/hero-pro.jpg",
+    fullPortrait: "/images/about-pro.jpg",
+    resumeUrl: "TODO",
+    availability: "Open for Internships & Hackathons",
+    degreeShort: "B.Tech CSE (2025–2029)"
+  },
+
+  stats: [
+    {
+      id: "stat-projects",
+      value: "3+",
+      label: "Featured Builds",
+      sublabel: "Security, AI & 3D Sim"
+    },
+    {
+      id: "stat-hyperthon",
+      value: "2nd",
+      label: "HYPERTHON 2026",
+      sublabel: "Team AstraNova · NASA Apps"
+    },
+    {
+      id: "stat-sih",
+      value: "SIH '26",
+      label: "Smart India Hackathon",
+      sublabel: "NetGuard AI Auditor"
+    },
+    {
+      id: "stat-gfg",
+      value: "Jan '26",
+      label: "GfG Campus Mantri",
+      sublabel: "Student Ambassador"
+    }
+  ],
+
+  services: [
+    {
+      id: "svc-wapt",
+      title: "Web & API Security (WAPT)",
+      description:
+        "Testing web applications and REST APIs against OWASP Top 10 risks using Burp Suite, Nmap, Metasploit, and Postman.",
+      icon: "shield",
+      tags: ["OWASP Top 10", "Burp Suite", "Postman"]
+    },
+    {
+      id: "svc-soc",
+      title: "SOC & Threat Monitoring",
+      description:
+        "Analyzing EDR telemetry, SIEM logs (Splunk & Wazuh), and endpoint events to detect anomalies and support incident response.",
+      icon: "activity",
+      tags: ["Splunk / Wazuh", "EDR", "Threat Hunting"]
+    },
+    {
+      id: "svc-net",
+      title: "Network Security & Auditing",
+      description:
+        "Designing segmented topologies in Cisco Packet Tracer with OSPF routing, Standard/Extended ACLs, and firewall hardening.",
+      icon: "network",
+      tags: ["Packet Tracer", "OSPF & ACLs", "Wireshark"]
+    },
+    {
+      id: "svc-dev",
+      title: "Security Automation & Dev",
+      description:
+        "Building automated compliance auditors, CLI utilities, and interactive web platforms using Python, Java, C, Bash, and React.",
+      icon: "code",
+      tags: ["Python", "Bash", "GitHub Actions"]
+    },
+    {
+      id: "svc-linux",
+      title: "Linux & Virtual Lab Setup",
+      description:
+        "Configuring Kali Linux and Ubuntu environments inside VMware & VirtualBox for safe penetration testing and traffic inspection.",
+      icon: "terminal",
+      tags: ["Kali Linux", "Linux Admin", "VMware"]
+    },
+    {
+      id: "svc-community",
+      title: "Tech Workshops & Outreach",
+      description:
+        "Organizing coding sessions, peer learning drives, and campus developer initiatives as GeeksforGeeks Campus Mantri.",
+      icon: "users",
+      tags: ["Leadership", "Public Speaking", "Events"]
+    }
+  ],
+
+  experience: [
+    {
+      id: "gfg-campus-mantri",
+      role: "Campus Mantri (Student Ambassador)",
+      company: "GeeksforGeeks",
+      period: "Jan 2026 – Present",
+      badge: "Leadership",
+      points: [
+        "Promoted technical workshops, coding courses, and peer learning initiatives among engineering students on campus.",
+        "Coordinated student engagement tasks and acted as a liaison between the campus developer community and platform organizers."
+      ]
+    }
+  ],
+
+  education: [
+    {
+      id: "btech-cse",
+      institution: "Smt Radhikatai Pandav College of Engineering",
+      degree: "B.Tech in Computer Science and Engineering (2025–2029)",
+      period: "Sep 2025 – Jul 2029",
+      grade: "Pursuing (2nd Year)"
+    },
+    {
+      id: "hsc-xii",
+      institution: "Higher Secondary Certificate (Class XII)",
+      degree: "Science Stream",
+      period: "Jun 2023 – May 2025",
+      grade: "69%"
+    },
+    {
+      id: "ssc-x",
+      institution: "Secondary School Certificate (Class X)",
+      degree: "General Studies",
+      period: "Jun 2022 – May 2023",
+      grade: "87%"
+    }
+  ],
+
+  skills: [
+    {
+      category: "Security & WAPT",
+      items: [
+        "OWASP Top 10",
+        "Burp Suite",
+        "Nmap",
+        "Wireshark",
+        "Metasploit",
+        "Postman (API Security)",
+        "Vulnerability Assessment"
+      ]
+    },
+    {
+      category: "SOC & Endpoint Security",
+      items: [
+        "EDR Telemetry Analysis",
+        "SIEM (Splunk / Wazuh)",
+        "Log Analysis",
+        "Incident Response",
+        "Threat Hunting"
+      ]
+    },
+    {
+      category: "Networking & Infrastructure",
+      items: [
+        "Cisco Packet Tracer",
+        "OSPF Routing",
+        "Standard/Extended ACLs",
+        "TCP/IP",
+        "Firewalls",
+        "Linux Administration",
+        "VMware & VirtualBox"
+      ]
+    },
+    {
+      category: "Programming & Tools",
+      items: ["Java", "C", "Python", "Bash Scripting", "Git", "GitHub Actions"]
+    },
+    {
+      category: "Soft Skills",
+      items: [
+        "Public Speaking",
+        "Teamwork & Collaboration",
+        "Problem Solving",
+        "Leadership & Campus Outreach",
+        "Event Coordination"
+      ]
+    }
+  ],
+
+  projects: [
+    {
+      id: "netguard-ai",
+      title: "NetGuard AI",
+      subtitle: "AI-Driven Multi-Vendor Network Security Compliance Auditor (SIH 2026)",
+      category: "Cybersecurity",
+      period: "Aug 2026 – Sep 2026",
+      description:
+        "Automated compliance auditing platform built for Smart India Hackathon (SIH) 2026 to inspect multi-vendor router and switch configurations, identify ACL gaps, and generate security scores.",
+      problem:
+        "Manual auditing of multi-vendor router and switch CLI configs is slow and error-prone, often leaving permissive ACLs, weak ciphers, or exposed management interfaces undetected.",
+      architecture:
+        "Python-based configuration parser + AI rule engine that normalizes vendor syntax, scores policy compliance against security baselines, and surfaces remediation steps in a React dashboard.",
+      highlights: [
+        "Automated multi-vendor network configuration compliance auditing",
+        "Detects security misconfigurations & Access Control List (ACL) gaps, reducing manual audit time"
+      ],
+      tags: ["Python", "AI/ML", "Network Audit", "ACLs", "SIH 2026"],
+      demoUrl: "https://netguard-ai-frontend.vercel.app/",
+      repoUrl: "https://github.com/zaid4569-hrr/NetGuard-AI",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+      highlight: true,
+      award: "SIH 2026 Project"
+    },
+    {
+      id: "space-mission-game",
+      title: "Space Simulation",
+      subtitle: "Interactive Orbital & Astrophysics Simulator",
+      category: "3D & Web",
+      period: "Aug 2026 – Aug 2026",
+      description:
+        "Interactive 3D space simulation model visualizing planetary orbits, gravitational mechanics, and celestial dynamics built with real NASA data.",
+      problem:
+        "Understanding orbital mechanics and gravitational trajectories from static textbooks or raw telemetry tables is unintuitive for students and mission enthusiasts.",
+      architecture:
+        "Interactive 3D WebGL scene powered by React and Three.js, driven by real NASA orbital parameters for real-time trajectory visualization and mission gameplay.",
+      highlights: [
+        "Visualizes planetary orbits, gravitational mechanics, and celestial dynamics",
+        "Built for NASA Space Apps Challenge & HYPERTHON 2026 (Team AstraNova)"
+      ],
+      tags: ["React", "Three.js / 3D", "NASA Data", "Astrophysics"],
+      demoUrl: "https://space-simulation-topaz.vercel.app/",
+      repoUrl: "https://github.com/zaid4569-hrr/Space-simulation",
+      image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80",
+      highlight: true,
+      award: "2nd Place · HYPERTHON 2026"
+    },
+    {
+      id: "network-security-lab",
+      title: "Network Security Lab",
+      subtitle: "Enterprise Topology, ACLs & Traffic Analysis",
+      category: "Networking",
+      period: "Ongoing",
+      description:
+        "Hands-on cybersecurity lab environment covering OSPF routing, Standard/Extended ACLs, Cisco Packet Tracer simulations, hardened Linux servers, and SIEM log analysis.",
+      problem:
+        "Bridging theoretical networking concepts with real-world defensive monitoring requires an isolated environment to simulate attacks, packet captures, and firewall enforcement.",
+      architecture:
+        "Segmented virtual lab combining Cisco Packet Tracer topologies, Kali Linux, and hardened Ubuntu targets monitored via Wireshark packet inspection and Wazuh SIEM telemetry.",
+      highlights: [
+        "Configured multi-area OSPF routing, VLAN segmentation, and firewall ACL policies",
+        "Traffic inspection & threat hunting using Wireshark, Nmap, and Wazuh SIEM"
+      ],
+      tags: ["Packet Tracer", "OSPF", "Wireshark", "Kali Linux", "Wazuh"],
+      demoUrl: "TODO",
+      repoUrl: "TODO",
+      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+    }
+  ],
+
+  credentials: [
+    {
+      id: "asd-ethical-hacking",
+      title: "Ethical Hacking",
+      issuer: "ASD Academy (ISO 27001:2022)",
+      category: "Certificate",
+      date: "15 Oct 2026",
+      validUntil: "15 Oct 2027",
+      score: "98.67%",
+      credentialId: "CERT-2026-001553",
+      description: "Completed 1-month intensive Ethical Hacking training program with 98.67% overall performance score.",
+      url: "https://skilltrack.top/verify.php"
+    },
+    {
+      id: "asd-networking",
+      title: "Networking",
+      issuer: "ASD Academy (ISO 27001:2022)",
+      category: "Certificate",
+      date: "15 Aug 2026",
+      validUntil: "15 Aug 2027",
+      score: "97.28%",
+      credentialId: "CERT-2026-000914",
+      description: "Completed 1-month Networking training program achieving 97.28% overall performance score.",
+      url: "https://skilltrack.top/verify.php"
+    },
+    {
+      id: "asd-linux",
+      title: "Linux Administration",
+      issuer: "ASD Academy (ISO 27001:2022)",
+      category: "Certificate",
+      date: "17 Jul 2026",
+      validUntil: "17 Jul 2027",
+      score: "96.88%",
+      credentialId: "CERT-2026-000258",
+      description: "Completed 1-month Linux training program achieving 96.88% overall performance score.",
+      url: "https://skilltrack.top/verify.php"
+    },
+    {
+      id: "asd-wapt",
+      title: "WAPT (Web Application Penetration Testing)",
+      issuer: "ASD Academy (ISO 27001:2022)",
+      category: "Certificate",
+      date: "25 Nov 2026",
+      validUntil: "25 Nov 2027",
+      credentialId: "CERT-2026-001828",
+      description: "Completed 1-month Web Application Penetration Testing (WAPT) training program.",
+      url: "https://skilltrack.top/verify.php"
+    },
+    {
+      id: "asd-api",
+      title: "API (Application Programming Interface)",
+      issuer: "ASD Academy (ISO 27001:2022)",
+      category: "Certificate",
+      date: "25 Nov 2026",
+      validUntil: "25 Nov 2027",
+      credentialId: "CERT-2026-001939",
+      description: "Completed 1-month API security & programming interface training program.",
+      url: "https://skilltrack.top/verify.php"
+    },
+    {
+      id: "centri-darkweb",
+      title: "Introduction to Dark Web Operations",
+      issuer: "CENTRI",
+      category: "Certificate",
+      date: "26 Nov 2026",
+      credentialId: "333626398",
+      description: "Covered clear/deep/dark web operations, threat intelligence gathering, and practical dark web assessment.",
+      url: "TODO"
+    },
+    {
+      id: "tata-forage-iam",
+      title: "Cybersecurity Analyst Job Simulation",
+      issuer: "Tata · Forage",
+      category: "Certificate",
+      date: "07 Oct 2026",
+      credentialId: "69aa9f98a0da4406065d9f45",
+      description: "Practical tasks in Identity & Access Management (IAM) fundamentals, strategy assessment, custom IAM solutions, and platform integration.",
+      url: "TODO"
+    },
+    {
+      id: "aws-cloud-practitioner",
+      title: "AWS Cloud Practitioner Essentials",
+      issuer: "AWS Training & Certification",
+      category: "Certificate",
+      date: "05 Dec 2026",
+      description: "Foundational cloud concepts, AWS core services, security, architecture, and pricing.",
+      url: "TODO"
+    },
+    {
+      id: "nptel-c-programming",
+      title: "Problem Solving Through Programming In C",
+      issuer: "NPTEL · IIT Kharagpur (MoE)",
+      category: "Certificate",
+      date: "Jan–Apr 2026",
+      score: "56% (12-Week)",
+      credentialId: "NPTEL26CS53S161800168",
+      description: "12-week IIT Kharagpur NPTEL online certification (Assignments 24.31/25, Proctored Exam 31.5/75, 4 credits recommended).",
+      url: "TODO"
+    },
+    {
+      id: "gfg-python",
+      title: "Python Programming Course – Self Paced",
+      issuer: "GeeksforGeeks",
+      category: "Certificate",
+      date: "2026",
+      description: "Completed GeeksforGeeks self-paced Python Programming course.",
+      url: "https://media.geeksforgeeks.org/courses/certificates/cfb0c393144a7a46162e0cb908ae123c.pdf"
+    },
+    {
+      id: "tutedude-java-dsa",
+      title: "DSA With Java",
+      issuer: "Tutedude",
+      category: "Certificate",
+      date: "27 Oct 2026",
+      credentialId: "TD-HARS-DJ-2025",
+      description: "Completed Data Structures and Algorithms with Java certification.",
+      url: "TODO"
+    },
+    {
+      id: "gcoen-codeventure",
+      title: "Codeventure – Adhyaaya'26",
+      issuer: "Government College of Engineering, Nagpur",
+      category: "Hackathon",
+      date: "9–11 Mar 2026",
+      credentialId: "National Tech Symposium",
+      description: "Certificate of Participation for outstanding performance in Codeventure at Adhyaaya'26.",
+      url: "TODO",
+      imageUrl: "/images/certs/codeventure-2026.jpg"
+    },
+    {
+      id: "hyperthon-2026",
+      title: "HYPERTHON 2026 – 2nd Place",
+      issuer: "Team AstraNova · National Hackathon",
+      category: "Hackathon",
+      date: "Aug 2026",
+      credentialId: "2nd Place Winner",
+      description: "Secured 2nd Place building Space Simulation – Interactive Orbital & Astrophysics Simulator.",
+      url: "https://space-simulation-topaz.vercel.app/"
+    },
+    {
+      id: "nasa-space-apps",
+      title: "NASA Space Apps Challenge",
+      issuer: "NASA Space Apps",
+      category: "Hackathon",
+      date: "Aug 2026",
+      credentialId: "Space Simulation",
+      description: "Built an interactive 3D orbital & astrophysics simulator powered by real NASA data.",
+      url: "https://github.com/zaid4569-hrr/Space-simulation"
+    },
+    {
+      id: "sih-2026",
+      title: "Smart India Hackathon (SIH) 2026",
+      issuer: "SIH 2026 · NetGuard AI",
+      category: "Hackathon",
+      date: "Sep 2026",
+      credentialId: "Network Compliance Auditor",
+      description: "Developed NetGuard AI, an automated multi-vendor network security compliance & ACL auditor.",
+      url: "https://github.com/zaid4569-hrr/NetGuard-AI"
+    },
+    {
+      id: "credly-badges",
+      title: "Credly Verified Digital Badges",
+      issuer: "Credly · Harshal Rokde",
+      category: "Badge",
+      date: "Active",
+      credentialId: "credly.com/users/harshal-rokde",
+      description: "Official collection of verified cybersecurity, cloud, and networking digital badges on Credly.",
+      url: "https://www.credly.com/users/harshal-rokde"
+    }
+  ],
+
+  interests: [
+    "Cybersecurity & WAPT",
+    "SOC & Threat Hunting",
+    "National Hackathons",
+    "Campus Tech Communities"
+  ],
+
+  socials: {
+    github: "https://github.com/zaid4569-hrr",
+    linkedin: "https://www.linkedin.com/in/harshal-rokde-78a8022b6/",
+    credly: "https://www.credly.com/users/harshal-rokde",
+    leetcode: "https://leetcode.com/u/harshalrokde09",
+    youtube: "https://www.youtube.com/@Cybersage999",
+    instagram: "TODO",
+    topmate: "",
+    email: "harshalrokde23@gmail.com"
+  },
+
+  theme: {
+    colors: {
+      bg: "#0B0D17",
+      surface: "#121526",
+      primary: "#8B5CF6",
+      secondary: "#14B8A6",
+      accent: "#10B981",
+      text: "#F3F4F6",
+      muted: "#9CA3AF"
+    }
+  }
+};
