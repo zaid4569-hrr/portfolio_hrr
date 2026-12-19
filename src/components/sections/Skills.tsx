@@ -66,18 +66,18 @@ export const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="py-20 sm:py-24 relative scroll-mt-24 border-b border-slate-200 dark:border-slate-800/80">
+    <section id="skills" className="py-20 sm:py-24 relative scroll-mt-24 border-b border-slate-800/80 bg-[#07090F]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           {...novaReveal}
           className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
-              Technical Stack &amp; Badges
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">
+              TECHNICAL STACK &amp; BADGES
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold text-[#0F172A] dark:text-slate-50 tracking-tight">
-              Skills<span className="text-[#059669] dark:text-emerald-400">.</span>
+            <h2 className="mt-2 eits-h2 text-white uppercase">
+              Skills<span className="text-cyan-400">.</span>
             </h2>
           </div>
 
@@ -87,10 +87,10 @@ export const Skills: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#0F172A] text-white dark:bg-emerald-600 shadow-sm'
-                    : 'bg-white dark:bg-[#0F172A] text-slate-700 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-950 dark:hover:text-white'
+                    ? 'bg-cyan-500 text-slate-950 font-semibold shadow-sm'
+                    : 'bg-[#0B0F19] text-slate-400 border border-slate-800 hover:text-white'
                 }`}
               >
                 {cat}
@@ -141,14 +141,14 @@ export const Skills: React.FC = () => {
         {socials.credly && (
           <motion.div
             {...novaReveal}
-            className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5 px-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800"
+            className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5 px-6 rounded-xl bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.06)] dark:shadow-none"
           >
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+              <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-cyan-500/10 border border-blue-200 dark:border-cyan-500/25 text-[#2563EB] dark:text-cyan-400">
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <p className="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
+                <p className="font-display text-sm font-bold text-[#0F172A] dark:text-slate-50">
                   Credly Digital Badges
                 </p>
                 <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -161,7 +161,7 @@ export const Skills: React.FC = () => {
               href={socials.credly}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold text-white bg-[#059669] hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-cyan-500 dark:hover:bg-cyan-400 dark:text-slate-950 transition-colors shrink-0"
             >
               <span>Open Credly Profile</span>
               <ExternalLink className="w-3.5 h-3.5" />

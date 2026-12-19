@@ -1,8 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, FileText, ArrowRight, ShieldCheck, ExternalLink, ChevronDown } from 'lucide-react';
+import { ContactRound, ArrowRight, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { useSiteConfig } from '../../context/SiteContext';
-import { isPlaceholder } from '../ui/TodoBadge';
+import { downloadVCard } from '../../utils/vcard';
+
+const MARQUEE_ITEMS = [
+  '2ND PLACE · HYPERTHON 2026',
+  'SIH 2026 BUILDER',
+  'AWS & GOOGLE CLOUD BADGES',
+  'ETHICAL HACKING (98.67%)',
+  'GEEKSFORGEEKS CAMPUS MANTRI',
+  'FULL-STACK · UI/UX · VIDEO EDITING'
+];
 
 export const Hero: React.FC = () => {
   const { config } = useSiteConfig();
@@ -17,184 +26,142 @@ export const Hero: React.FC = () => {
     return () => clearInterval(interval);
   }, [profile.roles]);
 
-  const hasResume = !isPlaceholder(profile.resumeUrl);
-
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#F8FAFC] dark:bg-[#090D16] border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-300">
-      {/* Full-Bleed Portrait Blending Seamlessly in Both Light & Dark Modes */}
+    <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#07090F] border-b border-slate-800/80">
+      {/* Seamless Full-Viewport Portrait Background Blending into #07090F */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        {/* Light Mode: Radial & Edge Masked Portrait Blending into #F8FAFC */}
         <div
-          className="dark:hidden absolute inset-0"
+          className="absolute right-[8%] top-[18%] w-[420px] h-[420px] rounded-full blur-[140px] opacity-40"
+          style={{
+            background: 'radial-gradient(circle, rgba(6,182,212,0.55), rgba(59,130,246,0.25), transparent 70%)'
+          }}
+        />
+
+        <div
+          className="absolute inset-0"
           style={{
             WebkitMaskImage:
-              'radial-gradient(ellipse 68% 85% at 76% 42%, rgba(0,0,0,0.92) 28%, rgba(0,0,0,0.45) 55%, transparent 82%)',
+              'radial-gradient(ellipse 72% 88% at 78% 45%, rgba(0,0,0,0.95) 30%, rgba(0,0,0,0.5) 58%, transparent 84%)',
             maskImage:
-              'radial-gradient(ellipse 68% 85% at 76% 42%, rgba(0,0,0,0.92) 28%, rgba(0,0,0,0.45) 55%, transparent 82%)'
+              'radial-gradient(ellipse 72% 88% at 78% 45%, rgba(0,0,0,0.95) 30%, rgba(0,0,0,0.5) 58%, transparent 84%)'
           }}
         >
           <img
             src={profile.avatar}
             alt={`${profile.name} Editorial Portrait`}
-            className="w-full h-full object-cover object-top md:object-[76%_top] opacity-90"
+            className="w-full h-full object-cover object-top md:object-[78%_top] opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/70 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F8FAFC] via-transparent to-[#F8FAFC]/50" />
-        </div>
-
-        {/* Dark Mode: Full-Bleed Dominant Portrait Blending into #090D16 */}
-        <div className="hidden dark:block absolute inset-0">
-          <img
-            src={profile.avatar}
-            alt={`${profile.name} Editorial Portrait`}
-            className="w-full h-full object-cover object-top md:object-[76%_top] opacity-85"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090D16] via-[#090D16]/82 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090D16] via-transparent to-[#090D16]/60" />
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'radial-gradient(circle at 76% 36%, rgba(16, 185, 129, 0.12), transparent 52%)'
-            }}
-          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#07090F] via-[#07090F]/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07090F] via-transparent to-[#07090F]/65" />
         </div>
       </div>
 
-      {/* Foreground Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pt-28 pb-20">
-        <div className="max-w-2xl flex gap-5">
-          {/* Vertical Accent Bar */}
-          <div className="hidden sm:flex flex-col items-center pt-2">
-            <div className="w-4 h-4 rounded-full bg-[#059669] dark:bg-[#10B981] shadow-sm dark:shadow-[0_0_18px_#10B981]" />
-            <div className="w-1 flex-1 rounded-full bg-gradient-to-b from-[#059669] via-slate-300 to-transparent dark:from-[#10B981] dark:via-[#8B5CF6]/60 dark:to-transparent mt-1" />
-          </div>
-
-          <div className="space-y-5 flex-1">
-            {/* Status & Location Pills */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-2.5"
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-[#0F172A]/90 dark:backdrop-blur-md dark:border-[#10B981]/35 text-[11px] font-mono dark:text-[#10B981]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#059669] dark:bg-[#10B981] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669] dark:bg-[#10B981]" />
-                </span>
-                <span>{(profile.availability || 'Open for Internships & Hackathons').toUpperCase()}</span>
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-slate-700 shadow-xs dark:shadow-none dark:bg-[#0F172A]/85 dark:border-white/10 text-[11px] font-mono dark:text-slate-300">
-                <MapPin className="w-3.5 h-3.5 text-[#059669] dark:text-[#10B981]" />
-                <span>{profile.location}</span>
-              </div>
-            </motion.div>
-
-            {/* Editorial Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-[1.05]"
-            >
-              {profile.name}
-              <span className="text-[#059669] dark:text-[#10B981]">.</span>
-            </motion.h1>
-
-            {/* Rotating Role Subtitle */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="font-mono text-base sm:text-xl flex flex-wrap items-center gap-2 min-h-[2rem]"
-            >
-              <span className="text-slate-600 dark:text-slate-300">I&apos;m a</span>
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={roleIndex}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                  className="font-bold text-[#047857] dark:text-[#10B981] underline decoration-[#059669]/60 dark:decoration-[#8B5CF6] decoration-2 underline-offset-4"
-                >
-                  {profile.roles[roleIndex] || 'Cybersecurity Learner'}
-                </motion.span>
-              </AnimatePresence>
-            </motion.div>
-
-            {/* Concise 2-Line Hero Pitch */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-slate-700 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed"
-            >
-              {profile.pitch}
-            </motion.p>
-
-            {/* Primary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3.5 pt-2"
-            >
-              <a
-                href="#about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#059669] hover:bg-[#047857] dark:bg-emerald-600 dark:hover:bg-emerald-500 rounded-xl shadow-sm dark:shadow-lg dark:shadow-emerald-600/25 transition-all hover:-translate-y-0.5"
-              >
-                <span>About Me</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0F172A] bg-white/95 hover:bg-[#F1F5F9] border border-slate-300 dark:text-white dark:bg-[#0F172A]/85 dark:hover:bg-slate-800 dark:backdrop-blur-md dark:border-white/15 dark:hover:border-emerald-500/50 rounded-xl transition-all"
-              >
-                <ShieldCheck className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
-                <span>View Projects</span>
-              </a>
-
-              {hasResume ? (
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#0F172A] bg-white/95 hover:bg-[#F1F5F9] border border-slate-300 dark:text-slate-200 dark:hover:text-white dark:bg-white/5 dark:hover:bg-white/10 dark:border-transparent rounded-xl transition-all"
-                >
-                  <FileText className="w-4 h-4 text-[#059669] dark:text-[#10B981]" />
-                  <span>Resume</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
-                </a>
-              ) : (
-                <span className="inline-flex items-center gap-2 px-4 py-3 text-xs font-mono text-slate-600 bg-white/95 border border-slate-300 dark:text-slate-300 dark:bg-[#0F172A]/75 dark:backdrop-blur-md dark:border-white/10 rounded-xl">
-                  <FileText className="w-3.5 h-3.5 text-[#059669] dark:text-[#8B5CF6]" />
-                  <span>Resume · Coming Soon</span>
-                </span>
-              )}
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll Down Indicator */}
-      <a
-        href="#about"
-        aria-label="Scroll to About section"
-        className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors z-10"
-      >
-        <div className="w-7 h-11 rounded-full border-2 border-slate-300 dark:border-white/25 flex justify-center p-1.5 backdrop-blur-sm">
+      {/* Main Left-Aligned Candidate Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pt-36 pb-16 flex-1 flex items-center">
+        <div className="max-w-3xl space-y-6">
+          {/* Candidate Availability Kicker */}
           <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-1.5 h-2.5 rounded-full bg-[#059669] dark:bg-[#10B981]"
-          />
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-3"
+          >
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B0F19]/90 border border-emerald-500/35 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-400">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
+              </span>
+              OPEN FOR INTERNSHIPS · 2ND YEAR B.TECH CSE
+            </span>
+            <span className="text-xs font-mono text-slate-400 uppercase tracking-widest">
+              {profile.name} · {profile.location}
+            </span>
+          </motion.div>
+
+          {/* Oversized EITS-Style Multi-Discipline Statement Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="eits-display text-white uppercase"
+          >
+            Securing Systems.{' '}
+            <span className="block">Building Interfaces.</span>
+            <span className="block accent-text-gradient">Scaling in the Cloud.</span>
+          </motion.h1>
+
+          {/* Dynamic Role Line */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="font-mono text-sm sm:text-lg flex flex-wrap items-center gap-2.5 min-h-[2rem]"
+          >
+            <span className="text-slate-400">Candidate Track —</span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={roleIndex}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+                className="font-bold text-cyan-400"
+              >
+                {profile.roles[roleIndex] || 'Cybersecurity & SOC / WAPT Intern'}
+              </motion.span>
+            </AnimatePresence>
+          </motion.div>
+
+          {/* 3 High-Conversion Recruiter CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-3.5 pt-2"
+          >
+            <button
+              type="button"
+              onClick={() => downloadVCard(config)}
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 rounded-xl shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+            >
+              <ContactRound className="w-4 h-4" />
+              <span>Download Contact Card (vCard .vcf)</span>
+            </button>
+
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#0B0F19]/90 hover:bg-slate-800/80 backdrop-blur-md border border-slate-700 hover:border-cyan-400/50 rounded-xl transition-all"
+            >
+              <ShieldCheck className="w-4 h-4 text-cyan-400" />
+              <span>Explore Projects &amp; Demos</span>
+            </a>
+
+            <a
+              href="#connect"
+              className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all"
+            >
+              <UserCheck className="w-4 h-4 text-emerald-400" />
+              <span>Hire / Connect with Me</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </motion.div>
         </div>
-        <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-      </a>
+      </div>
+
+      {/* EITS Infinite-Scrolling Credential Marquee Ticker */}
+      <div className="relative z-10 w-full border-t border-slate-800/90 bg-[#0B0F19]/85 backdrop-blur-md py-3.5 overflow-hidden">
+        <div className="animate-marquee">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <div
+              key={idx}
+              className="flex items-center gap-4 px-6 text-xs font-mono uppercase tracking-widest text-slate-300 whitespace-nowrap"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

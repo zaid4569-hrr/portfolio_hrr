@@ -24,18 +24,18 @@ export const Credentials: React.FC = () => {
   };
 
   return (
-    <section id="credentials" className="py-20 sm:py-24 relative scroll-mt-24 border-b border-slate-200 dark:border-slate-800/80">
+    <section id="credentials" className="py-20 sm:py-24 relative scroll-mt-24 border-b border-slate-800/80 bg-[#07090F]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           {...novaReveal}
           className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
-              Credentials &amp; Recognition
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">
+              CREDENTIALS &amp; RECOGNITION
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold text-[#0F172A] dark:text-slate-50 tracking-tight">
-              Certificates<span className="text-[#059669] dark:text-emerald-400">.</span>
+            <h2 className="mt-2 eits-h2 text-white uppercase">
+              Certificates<span className="text-cyan-400">.</span>
             </h2>
           </div>
 
@@ -45,10 +45,10 @@ export const Credentials: React.FC = () => {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
+                className={`px-4 py-1.5 rounded-lg text-xs font-mono transition-all ${
                   activeTab === tab
-                    ? 'bg-[#0F172A] text-white dark:bg-emerald-600 shadow-sm'
-                    : 'bg-white dark:bg-[#0F172A] text-slate-700 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-950 dark:hover:text-white'
+                    ? 'bg-cyan-500 text-slate-950 font-semibold shadow-sm'
+                    : 'bg-[#0B0F19] text-slate-400 border border-slate-800 hover:text-white'
                 }`}
               >
                 {getTabLabel(tab)}

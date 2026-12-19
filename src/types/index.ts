@@ -25,7 +25,7 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  icon: 'shield' | 'activity' | 'network' | 'code' | 'terminal' | 'users';
+  icon: 'shield' | 'cloud' | 'code' | 'layout' | 'video';
   tags: string[];
 }
 

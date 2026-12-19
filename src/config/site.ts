@@ -3,19 +3,19 @@ import type { SiteConfig } from '../types';
 export const siteConfig: SiteConfig = {
   profile: {
     name: "Harshal Rokde",
-    title: "Computer Science Undergraduate | Cybersecurity & Tech Community Enthusiast",
+    title: "B.Tech CSE · Cybersecurity, Cloud & Full-Stack Intern",
     location: "Nagpur, Maharashtra, India",
     phone: "+91 7387553077",
     email: "harshalrokde23@gmail.com",
     pitch:
-      "B.Tech CSE undergraduate specializing in ethical hacking, network security auditing, and building practical defense tools.",
+      "Second-year B.Tech CSE undergraduate seeking internships across Cybersecurity, Cloud Infrastructure, Full-Stack Web/UI Engineering, and Technical Content.",
     aboutBio:
-      "I am a second-year B.Tech Computer Science and Engineering student driven by a curiosity for how systems break—and how to harden them. From building multi-vendor network compliance auditors for Smart India Hackathon (SIH) 2026 to securing 2nd place at HYPERTHON 2026 with Team AstraNova and leading campus tech initiatives as GeeksforGeeks Campus Mantri, I bridge offensive security research with dependable software engineering.",
+      "Whether hardening a network against OWASP threats, deploying cloud infrastructure, or crafting a high-converting UI—I build with precision, speed, and security-first discipline. From developing NetGuard AI for Smart India Hackathon (SIH) 2026 and winning 2nd Place at HYPERTHON 2026 (Team AstraNova) to leading campus developer initiatives as GeeksforGeeks Campus Mantri, I bring Day-1 execution across security, cloud, and product engineering.",
     roles: [
-      "Cybersecurity & WAPT Learner",
-      "SOC & Endpoint Analyst",
-      "GeeksforGeeks Campus Mantri",
-      "SIH & Hackathon Builder"
+      "Cybersecurity & SOC / WAPT Intern",
+      "Cloud Infrastructure & Linux Learner",
+      "Full-Stack Web & UI/UX Developer",
+      "Technical Content & Video Editor"
     ],
     avatar: "/images/hero-pro.jpg",
     fullPortrait: "/images/about-pro.jpg",
@@ -26,79 +26,71 @@ export const siteConfig: SiteConfig = {
 
   stats: [
     {
-      id: "stat-projects",
-      value: "3+",
-      label: "Featured Builds",
-      sublabel: "Security, AI & 3D Sim"
+      id: "stat-ethical-hacking",
+      value: "98.67%",
+      label: "Ethical Hacking Score",
+      sublabel: "ISO 27001:2022 · ASD Academy"
     },
     {
       id: "stat-hyperthon",
-      value: "2nd",
+      value: "2nd Place",
       label: "HYPERTHON 2026",
-      sublabel: "Team AstraNova · NASA Apps"
+      sublabel: "NASA Space Apps · Team AstraNova"
     },
     {
-      id: "stat-sih",
-      value: "SIH '26",
-      label: "Smart India Hackathon",
-      sublabel: "NetGuard AI Auditor"
+      id: "stat-certs",
+      value: "16+",
+      label: "Verified Certs & Badges",
+      sublabel: "AWS, Google Cloud, Credly, Tata, NPTEL"
     },
     {
-      id: "stat-gfg",
-      value: "Jan '26",
-      label: "GfG Campus Mantri",
-      sublabel: "Student Ambassador"
+      id: "stat-domains",
+      value: "5 Domains",
+      label: "Multi-Role Readiness",
+      sublabel: "Security · Cloud · Web · UI/UX · Video"
     }
   ],
 
   services: [
     {
-      id: "svc-wapt",
-      title: "Web & API Security (WAPT)",
+      id: "track-cybersecurity",
+      title: "Cybersecurity & SOC / WAPT",
       description:
-        "Testing web applications and REST APIs against OWASP Top 10 risks using Burp Suite, Nmap, Metasploit, and Postman.",
+        "OWASP Top 10 testing, Burp Suite, Nmap, Wireshark, Metasploit, Splunk/Wazuh SIEM monitoring, and multi-vendor network auditing (98.67% ASD Academy Ethical Hacking).",
       icon: "shield",
-      tags: ["OWASP Top 10", "Burp Suite", "Postman"]
+      tags: ["OWASP Top 10", "Burp Suite", "Splunk / Wazuh", "Nmap"]
     },
     {
-      id: "svc-soc",
-      title: "SOC & Threat Monitoring",
+      id: "track-cloud",
+      title: "Cloud Computing & Infrastructure",
       description:
-        "Analyzing EDR telemetry, SIEM logs (Splunk & Wazuh), and endpoint events to detect anomalies and support incident response.",
-      icon: "activity",
-      tags: ["Splunk / Wazuh", "EDR", "Threat Hunting"]
+        "AWS Cloud Practitioner Essentials, Google Cloud & AI skill badges, cloud database restoration and read replicas, and Linux Administration (96.88%).",
+      icon: "cloud",
+      tags: ["AWS Essentials", "Google Cloud", "Linux (96.88%)", "DB Replicas"]
     },
     {
-      id: "svc-net",
-      title: "Network Security & Auditing",
+      id: "track-fullstack",
+      title: "Full-Stack Web Development",
       description:
-        "Designing segmented topologies in Cisco Packet Tracer with OSPF routing, Standard/Extended ACLs, and firewall hardening.",
-      icon: "network",
-      tags: ["Packet Tracer", "OSPF & ACLs", "Wireshark"]
-    },
-    {
-      id: "svc-dev",
-      title: "Security Automation & Dev",
-      description:
-        "Building automated compliance auditors, CLI utilities, and interactive web platforms using Python, Java, C, Bash, and React.",
+        "Building responsive, production-ready web apps with React, TypeScript/JavaScript, Python, REST APIs, Supabase, Git/GitHub Actions, and Vercel & Render.",
       icon: "code",
-      tags: ["Python", "Bash", "GitHub Actions"]
+      tags: ["React & TS", "Python & APIs", "Supabase", "Vercel / Render"]
     },
     {
-      id: "svc-linux",
-      title: "Linux & Virtual Lab Setup",
+      id: "track-uiux",
+      title: "UI/UX Design & Frontend Engineering",
       description:
-        "Configuring Kali Linux and Ubuntu environments inside VMware & VirtualBox for safe penetration testing and traffic inspection.",
-      icon: "terminal",
-      tags: ["Kali Linux", "Linux Admin", "VMware"]
+        "Crafting high-contrast responsive design systems, Tailwind CSS architectures, interactive 3D/motion interfaces (Three.js / Framer Motion), and user-centric workflows.",
+      icon: "layout",
+      tags: ["Tailwind CSS", "Framer Motion", "Three.js", "Design Systems"]
     },
     {
-      id: "svc-community",
-      title: "Tech Workshops & Outreach",
+      id: "track-video",
+      title: "Video Editing & Technical Content",
       description:
-        "Organizing coding sessions, peer learning drives, and campus developer initiatives as GeeksforGeeks Campus Mantri.",
-      icon: "users",
-      tags: ["Leadership", "Public Speaking", "Events"]
+        "Producing promotional tech reels, hackathon pitch videos, tutorial editing, and technical visual storytelling for YouTube (@Cybersage999) and campus outreach.",
+      icon: "video",
+      tags: ["Hackathon Pitches", "Tech Reels", "Tutorial Editing", "YouTube"]
     }
   ],
 

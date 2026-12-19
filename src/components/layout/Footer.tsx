@@ -23,11 +23,11 @@ export const Footer: React.FC = () => {
   ].filter((s) => !isPlaceholder(s.url));
 
   return (
-    <footer className="relative bg-white dark:bg-[#090D16] border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 py-12 text-sm font-mono z-10">
+    <footer className="relative bg-[#07090F] border-t border-slate-800 text-slate-400 py-12 text-sm font-mono z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+            <div className="p-2 rounded-xl bg-blue-50 dark:bg-cyan-500/10 border border-blue-200 dark:border-cyan-500/25 text-[#2563EB] dark:text-cyan-400">
               <Terminal className="w-5 h-5" />
             </div>
             <div>

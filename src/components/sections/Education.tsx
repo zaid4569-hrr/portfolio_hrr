@@ -8,14 +8,14 @@ export const Education: React.FC = () => {
   const { education } = config;
 
   return (
-    <section id="education" className="py-20 sm:py-24 relative scroll-mt-24 border-b border-slate-200 dark:border-slate-800/80">
+    <section id="education" className="py-20 sm:py-24 relative scroll-mt-24 border-b border-slate-800/80 bg-[#07090F]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div {...novaReveal} className="mb-12">
-          <p className="text-xs font-mono uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
-            Academic Foundation
+          <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">
+            ACADEMIC FOUNDATION
           </p>
-          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold text-[#0F172A] dark:text-slate-50 tracking-tight">
-            Education<span className="text-[#059669] dark:text-emerald-400">.</span>
+          <h2 className="mt-2 eits-h2 text-white uppercase">
+            Education<span className="text-cyan-400">.</span>
           </h2>
         </motion.div>
 
