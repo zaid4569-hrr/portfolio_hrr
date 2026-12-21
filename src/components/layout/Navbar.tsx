@@ -138,7 +138,11 @@ export const Navbar: React.FC = () => {
           <a
             href="#home"
             aria-label={config.profile.name}
-            className="group relative z-50 font-black tracking-widest uppercase text-sm sm:text-xl md:text-2xl leading-none text-[var(--text-primary)] rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-primary)] shrink-0"
+            className={`group relative z-50 font-black uppercase text-sm sm:text-xl md:text-2xl leading-none text-[var(--text-primary)] rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-primary)] shrink-0 overflow-hidden transition-[transform,opacity,letter-spacing] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isIntroSettled
+                ? 'opacity-100 translate-y-0 tracking-widest'
+                : 'opacity-0 translate-y-3 tracking-[0.28em]'
+            }`}
           >
             <span className="inline-block transition-colors duration-300 group-hover:text-[var(--accent)]">
               {nameParts.first}

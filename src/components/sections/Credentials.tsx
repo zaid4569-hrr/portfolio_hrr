@@ -159,7 +159,7 @@ export const Credentials: React.FC = () => {
                         <span>{cred.category}</span>
                       </span>
                       {cred.score ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] text-[10px] font-mono font-bold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-amber)] text-[#111312] text-[10px] font-mono font-bold">
                           {cred.score}
                         </span>
                       ) : (
