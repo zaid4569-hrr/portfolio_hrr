@@ -1,100 +1,169 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Shield, Cloud, Code2, Layout, Video, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { useSiteConfig } from '../../context/SiteContext';
-import { novaReveal, novaStagger } from '../../utils/motion';
-import type { ServiceItem } from '../../types';
 
 export const Services: React.FC = () => {
   const { config } = useSiteConfig();
   const { services } = config;
+  const [expandedId, setExpandedId] = useState<string | null>(
+    services[0]?.id ?? null
+  );
 
-  const getIcon = (icon: ServiceItem['icon']) => {
-    switch (icon) {
-      case 'shield':
-        return <Shield className="w-5 h-5" />;
-      case 'cloud':
-        return <Cloud className="w-5 h-5" />;
-      case 'code':
-        return <Code2 className="w-5 h-5" />;
-      case 'layout':
-        return <Layout className="w-5 h-5" />;
-      case 'video':
-        return <Video className="w-5 h-5" />;
-    }
+  const toggleRow = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
   };
 
   return (
     <section
-      id="services"
-      className="py-20 sm:py-24 relative scroll-mt-24 border-b border-slate-800/80 bg-[#07090F]"
+      id="service"
+      className="bg-[var(--bg-primary)] text-[var(--text-primary)] pt-16 md:pt-24 pb-0 px-4 sm:px-6 md:px-16 flex flex-col relative overflow-hidden scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          {...novaReveal}
-          className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
-        >
-          <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">
-              DAY-1 INTERNSHIP READINESS
-            </p>
-            <h2 className="mt-2 eits-h2 text-white uppercase">
-              Core Capabilities &amp; Role Tracks<span className="text-cyan-400">.</span>
-            </h2>
-          </div>
-          <p className="text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
-            Five target engineering and creative tracks I am ready to contribute to as a second-year B.Tech CSE intern.
-          </p>
-        </motion.div>
+      <div className="flex flex-col items-end justify-end w-full pb-10 md:pb-12">
+        <span className="text-[10px] md:text-[11px] uppercase tracking-[0.32em] text-[var(--text-subtle)] mb-3">
+          CAPABILITIES &amp; ROLE TRACKS
+        </span>
+        <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95] text-right uppercase">
+          <span className="block chrome-text">WHAT I DO</span>
+          <span className="block chrome-text">SERVICES</span>
+        </h2>
+      </div>
 
-        {/* 5 Role Tracks Architectural Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((track, idx) => {
-            const num = String(idx + 1).padStart(2, '0');
-            return (
-              <motion.a
-                key={track.id}
-                href="#connect"
-                {...novaStagger(idx, 0.06)}
-                className="group relative rounded-2xl bg-[#0B0F19] border border-slate-800 p-7 hover:-translate-y-1 hover:border-cyan-500/45 hover:shadow-[0_0_32px_-12px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col justify-between"
+      <div className="z-10 relative -mx-4 sm:-mx-6 md:-mx-16 border-t border-[var(--border-hairline)]">
+        {services.map((service, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const isOpen = expandedId === service.id;
+          const isProjectsCta = idx < 3;
+
+          return (
+            <div
+              key={service.id}
+              className={`service-row relative py-5 md:py-7 px-4 sm:px-6 md:px-16 transition-colors duration-500 ease-out ${
+                isOpen
+                  ? 'bg-[var(--surface-lit)] text-[var(--surface-lit-ink)]'
+                  : 'bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-card)]'
+              }`}
+            >
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`service-panel-${service.id}`}
+                onClick={() => toggleRow(service.id)}
+                className="w-full text-left flex flex-col lg:flex-row justify-between items-start gap-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm cursor-pointer"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-3xl sm:text-4xl font-extrabold text-slate-700 group-hover:text-cyan-400/80 transition-colors">
-                      {num} <span className="text-cyan-500/50">/</span>
+                <div className="flex items-start justify-between w-full lg:w-1/2 gap-3">
+                  <div className="flex items-start gap-4 md:gap-14 w-full min-w-0">
+                    <span
+                      className={`text-lg md:text-3xl font-medium leading-none pt-0.5 transition-colors duration-300 ${
+                        isOpen
+                          ? 'text-[var(--surface-lit-ink)]'
+                          : 'text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {num}
                     </span>
-
-                    <div className="flex items-center gap-2">
-                      <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 flex items-center justify-center">
-                        {getIcon(track.icon)}
-                      </div>
-                      <ArrowUpRight className="w-5 h-5 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                    </div>
+                    <h3
+                      className={`text-sm sm:text-base md:text-xl lg:text-2xl font-black uppercase tracking-wide leading-tight transition-colors duration-300 ${
+                        isOpen
+                          ? 'text-[var(--surface-lit-ink)]'
+                          : 'text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {service.title}
+                    </h3>
                   </div>
 
-                  <h3 className="font-display text-lg sm:text-xl font-extrabold uppercase tracking-tight text-white mb-2.5 group-hover:text-cyan-300 transition-colors">
-                    {track.title}
-                  </h3>
-
-                  <p className="text-sm text-slate-400 leading-relaxed">
-                    {track.description}
-                  </p>
+                  <span className="flex items-center shrink-0 lg:hidden pt-0.5">
+                    <ArrowRight
+                      className={`w-5 h-5 transition-transform duration-300 ${
+                        isOpen
+                          ? 'text-[var(--surface-lit-ink)] -rotate-45'
+                          : 'text-[var(--accent)] rotate-45'
+                      }`}
+                    />
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 mt-6 pt-4 border-t border-slate-800/80">
-                  {track.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#07090F] text-cyan-300 border border-slate-800"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="hidden lg:flex items-center justify-end w-1/2">
+                  <ArrowRight
+                    className={`w-9 h-9 transition-transform duration-300 ${
+                      isOpen
+                        ? 'text-[var(--surface-lit-ink)] -rotate-45'
+                        : 'text-[var(--accent)] rotate-45'
+                    }`}
+                  />
                 </div>
-              </motion.a>
-            );
-          })}
-        </div>
+              </button>
+
+              <div
+                id={`service-panel-${service.id}`}
+                aria-hidden={!isOpen}
+                className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+                  isOpen
+                    ? 'grid-rows-[1fr] opacity-100'
+                    : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="pt-6 md:pt-8 pb-2 flex flex-col lg:flex-row justify-between gap-8 lg:gap-12 pl-0 md:pl-[4.5rem] lg:pl-[5.5rem]">
+                    <div className="w-full lg:w-5/12">
+                      <ul
+                        className={`text-sm md:text-base font-light space-y-2.5 ${
+                          isOpen
+                            ? 'text-[var(--surface-lit-ink-soft)]'
+                            : 'text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        {service.tags.map((tag) => (
+                          <li key={tag} className="flex items-start gap-3">
+                            <span
+                              aria-hidden="true"
+                              className={`mt-1.5 text-[10px] opacity-80 ${
+                                isOpen
+                                  ? 'text-[var(--surface-lit-ink)]'
+                                  : 'text-[var(--accent)]'
+                              }`}
+                            >
+                              ■
+                            </span>
+                            <span>{tag}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="w-full lg:w-6/12 flex flex-col items-start gap-6">
+                      <p
+                        className={`text-base md:text-lg leading-relaxed max-w-xl font-light ${
+                          isOpen
+                            ? 'text-[var(--surface-lit-ink-soft)]'
+                            : 'text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        {service.description}
+                      </p>
+
+                      <a
+                        href={isProjectsCta ? '#project' : '#contact'}
+                        tabIndex={isOpen ? 0 : -1}
+                        className="font-bold uppercase tracking-wider text-xs md:text-sm px-6 py-3 border transition-opacity duration-200 hover:opacity-90 inline-flex items-center gap-2.5 bg-[var(--surface-lit-ink)] text-[var(--surface-lit)] border-[var(--surface-lit-ink)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 border-t border-l border-current"
+                        />
+                        <span>{isProjectsCta ? 'VIEW PROJECTS' : 'DISCUSS ROLE'}</span>
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 border-b border-r border-current"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

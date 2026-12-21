@@ -1,10 +1,28 @@
 import type { SiteConfig } from '../types';
 
+/** Strip CR/LF and ASCII control characters to prevent vCard line injection. */
+function cleanVCardField(value: string): string {
+  return Array.from(value)
+    .map((ch) => {
+      const code = ch.charCodeAt(0);
+      return code < 32 || code === 127 ? ' ' : ch;
+    })
+    .join('')
+    .trim();
+}
+
 /**
  * Generates and downloads a standard vCard (.vcf) 3.0 file purely client-side via Blob.
  */
 export function downloadVCard(config: SiteConfig): void {
   const { profile, socials } = config;
+  const phone = cleanVCardField(profile.phone || '');
+  const email = cleanVCardField(profile.email || '');
+  const location = cleanVCardField(profile.location || '');
+  const github = cleanVCardField(socials.github || '');
+  const linkedin = cleanVCardField(socials.linkedin || '');
+  const credly = cleanVCardField(socials.credly || '');
+
   const lines = [
     'BEGIN:VCARD',
     'VERSION:3.0',
@@ -12,12 +30,12 @@ export function downloadVCard(config: SiteConfig): void {
     'FN:Harshal Rajesh Rokde',
     'TITLE:B.Tech CSE · Cybersecurity, Cloud & Full-Stack Intern',
     'ORG:Smt. Radhikatai Pandav College of Engineering',
-    profile.phone ? `TEL;TYPE=CELL,VOICE:${profile.phone}` : '',
-    profile.email ? `EMAIL;TYPE=INTERNET,PREF:${profile.email}` : '',
-    `ADR;TYPE=HOME:;;${profile.location};;;;`,
-    socials.github ? `URL;TYPE=GitHub:${socials.github}` : '',
-    socials.linkedin ? `URL;TYPE=LinkedIn:${socials.linkedin}` : '',
-    socials.credly ? `URL;TYPE=Credly:${socials.credly}` : '',
+    phone ? `TEL;TYPE=CELL,VOICE:${phone}` : '',
+    email ? `EMAIL;TYPE=INTERNET,PREF:${email}` : '',
+    `ADR;TYPE=HOME:;;${location};;;;`,
+    github ? `URL;TYPE=GitHub:${github}` : '',
+    linkedin ? `URL;TYPE=LinkedIn:${linkedin}` : '',
+    credly ? `URL;TYPE=Credly:${credly}` : '',
     'NOTE:Cybersecurity & WAPT | Cloud (AWS/GCP) | Full-Stack Web & UI/UX | Video Editing',
     'END:VCARD'
   ]

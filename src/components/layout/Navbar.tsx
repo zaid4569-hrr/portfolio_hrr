@@ -1,50 +1,87 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Terminal, Mail, MapPin } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSiteConfig } from '../../context/SiteContext';
-import { TerminalPalette } from '../ui/TerminalPalette';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 const NAV_LINKS = [
-  { id: 'about', name: 'About', href: '#about' },
-  { id: 'services', name: 'Role Tracks', href: '#services' },
-  { id: 'experience', name: 'Experience', href: '#experience' },
-  { id: 'skills', name: 'Skills', href: '#skills' },
-  { id: 'projects', name: 'Portfolio', href: '#projects' },
-  { id: 'credentials', name: 'Certificates', href: '#credentials' },
-  { id: 'connect', name: 'Contact', href: '#connect' }
-];
+  { id: 'home', name: 'HOME', href: '#home' },
+  { id: 'about', name: 'ABOUT', href: '#about' },
+  { id: 'service', name: 'SERVICE', href: '#service' },
+  { id: 'project', name: 'PROJECT', href: '#project' },
+  { id: 'credentials', name: 'CREDENTIALS', href: '#credentials' },
+  { id: 'play', name: 'PLAY', href: '#play' },
+  { id: 'contact', name: 'CONTACT', href: '#contact' }
+] as const;
 
 export const Navbar: React.FC = () => {
   const { config } = useSiteConfig();
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
-  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const [introStage, setIntroStage] = useState<string>(() =>
+    typeof document !== 'undefined'
+      ? (document.documentElement.dataset.introStage ?? 'settled')
+      : 'settled'
+  );
+
+  useEffect(() => {
+    const syncStage = (nextStage?: string) => {
+      if (nextStage) {
+        setIntroStage(nextStage);
+      } else if (document.documentElement.dataset.introStage) {
+        setIntroStage(document.documentElement.dataset.introStage);
+      }
+    };
+
+    const handleIntroStage = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      syncStage(customEvent.detail);
+    };
+
+    window.addEventListener('harshal:intro-stage', handleIntroStage);
+    const rafId = window.requestAnimationFrame(() => syncStage());
+
+    return () => {
+      window.removeEventListener('harshal:intro-stage', handleIntroStage);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const isIntroSettled = introStage === 'settled';
+
+  const nameParts = useMemo(() => {
+    const parts = config.profile.name.trim().split(/\s+/);
+    return {
+      first: (parts[0] || 'HARSHAL').toUpperCase(),
+      rest: parts.slice(1).join(' ').toUpperCase()
+    };
+  }, [config.profile.name]);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      setScrollProgress(progress);
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    const rafId = window.requestAnimationFrame(handleScroll);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setTerminalOpen((prev) => !prev);
-      }
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      window.cancelAnimationFrame(rafId);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((l) => l.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const elements = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
 
     if (elements.length === 0) return;
 
@@ -63,150 +100,163 @@ export const Navbar: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-40">
-        {/* Top EITS Utility Strip */}
-        {!scrolled && (
-          <div className="hidden md:block bg-[#0B0F19]/95 border-b border-slate-800/80 text-slate-400 text-[11px] font-mono py-1.5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-              <div className="flex items-center gap-5">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3 text-cyan-400" />
-                  {config.profile.location}
-                </span>
-                <a
-                  href={`mailto:${config.profile.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                >
-                  <Mail className="w-3 h-3 text-cyan-400" />
-                  {config.profile.email}
-                </a>
-              </div>
-              <span className="text-emerald-400">
-                ● {config.profile.availability}
-              </span>
-            </div>
-          </div>
-        )}
+      <nav
+        aria-label="Main"
+        aria-hidden={!isIntroSettled ? true : undefined}
+        className={`fixed top-0 left-0 w-full z-50 transition-[opacity,transform,background-color,border-color,backdrop-filter] duration-500 ${
+          isIntroSettled
+            ? 'opacity-100 pointer-events-auto translate-y-0'
+            : 'opacity-0 pointer-events-none -translate-y-2'
+        } ${
+          scrolled
+            ? 'bg-[var(--bg-nav-scrolled)] backdrop-blur-xl border-b border-[var(--border-subtle)]'
+            : 'bg-transparent border-b border-transparent'
+        }`}
+      >
+        <div className="h-[70px] md:h-[78px] px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4">
+          <a
+            href="#home"
+            aria-label={config.profile.name}
+            className="group relative z-50 font-black tracking-widest uppercase text-sm sm:text-xl md:text-2xl leading-none text-[var(--text-primary)] rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-primary)] shrink-0"
+          >
+            <span className="inline-block transition-colors duration-300 group-hover:text-[var(--accent)]">
+              {nameParts.first}
+              {nameParts.rest && (
+                <span className="hidden sm:inline">&nbsp;{nameParts.rest}</span>
+              )}
+            </span>
+            <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-300 group-hover:scale-x-100" />
+          </a>
 
-        {/* Main Sticky Navbar */}
-        <div
-          className={`transition-all duration-300 ${
-            scrolled
-              ? 'bg-[#07090F]/90 backdrop-blur-xl border-b border-slate-800 py-3 shadow-2xl shadow-cyan-500/5'
-              : 'bg-[#07090F]/60 backdrop-blur-md border-b border-slate-800/50 py-3.5'
-          }`}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between">
-              {/* Parrot OS CLI Trigger + Brand */}
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setTerminalOpen(true)}
-                  title="Open Parrot OS Terminal (Ctrl+K)"
-                  className="px-2.5 py-1.5 rounded-lg bg-[#0B0F19] border border-cyan-500/40 hover:border-cyan-400 flex items-center gap-1.5 font-mono font-bold text-xs text-[#00FF66] transition-transform hover:scale-105"
-                >
-                  <Terminal className="w-3.5 h-3.5" />
-                  <span>&gt;_</span>
-                </button>
-
-                <a href="#" className="group flex items-center">
-                  <span className="font-display font-extrabold text-sm sm:text-base text-white tracking-tight group-hover:text-cyan-400 transition-colors">
-                    {config.profile.name}
-                  </span>
-                  <span className="hidden sm:inline-block text-[10px] font-mono text-cyan-400 ml-2 px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30">
-                    SEC_DEV
-                  </span>
-                </a>
-              </div>
-
-              {/* Nav Links */}
-              <nav className="hidden lg:flex items-center gap-1">
-                {NAV_LINKS.map((link) => {
-                  const isActive = activeSection === link.id;
-                  return (
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+            <ul className="flex items-center gap-5 xl:gap-7">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <li key={link.id}>
                     <a
-                      key={link.name}
                       href={link.href}
-                      className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`group relative block py-1 text-xs xl:text-sm uppercase tracking-wider font-medium transition-colors duration-300 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-primary)] ${
                         isActive
-                          ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35'
-                          : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent'
+                          ? 'text-[var(--accent)]'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--accent)]'
                       }`}
                     >
                       {link.name}
+                      <span
+                        className={`absolute -bottom-0.5 left-0 h-px w-full bg-[var(--accent)] origin-left transition-transform duration-300 ${
+                          isActive
+                            ? 'scale-x-100'
+                            : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
+                      />
                     </a>
-                  );
-                })}
-              </nav>
+                  </li>
+                );
+              })}
+            </ul>
 
-              {/* CTA + Mobile Menu */}
-              <div className="flex items-center gap-2">
-                <a
-                  href="#connect"
-                  className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 rounded-lg shadow-lg shadow-cyan-500/15 transition-all"
-                >
-                  Talk to Harshal
-                </a>
+            <ThemeToggle />
+          </div>
 
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="lg:hidden p-2 rounded-lg text-slate-300 bg-[#0B0F19] border border-slate-800"
-                  aria-label="Toggle Navigation Menu"
-                >
-                  {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
-              </div>
-            </div>
+          <div className="flex lg:hidden items-center gap-2.5">
+            <ThemeToggle />
+
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-sm text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            >
+              <span
+                className={`block h-px w-6 bg-current transition-transform duration-300 ${
+                  mobileMenuOpen ? 'translate-y-[3.5px] rotate-45' : ''
+                }`}
+              />
+              <span
+                className={`block h-px w-6 bg-current transition-transform duration-300 ${
+                  mobileMenuOpen ? '-translate-y-[3.5px] -rotate-45' : ''
+                }`}
+              />
+            </button>
           </div>
         </div>
 
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-[#07090F]/95 border-b border-slate-800 backdrop-blur-2xl overflow-hidden"
-            >
-              <div className="px-4 py-5 space-y-2 text-sm">
-                {NAV_LINKS.map((link) => {
-                  const isActive = activeSection === link.id;
-                  return (
-                    <a
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`block px-3 py-2 rounded-lg transition-colors ${
-                        isActive
-                          ? 'bg-cyan-500/20 text-cyan-300 font-semibold'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      {link.name}
-                    </a>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setTerminalOpen(true);
-                  }}
-                  className="w-full py-2.5 px-3 text-xs font-mono text-[#00FF66] bg-[#0B0F19] border border-emerald-500/30 rounded-lg flex items-center justify-center gap-2"
-                >
-                  <Terminal className="w-4 h-4" /> Open Parrot OS Terminal
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+        <div
+          aria-hidden="true"
+          className={`h-px w-full origin-left bg-[var(--accent)] transition-opacity duration-300 ${
+            scrolled ? 'opacity-70' : 'opacity-0'
+          }`}
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </nav>
 
-      <TerminalPalette isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />
+      <div
+        id="mobile-menu"
+        aria-hidden={!mobileMenuOpen}
+        className={`fixed inset-0 z-40 flex flex-col items-center justify-center bg-[var(--bg-mobile-menu)] transition-[opacity,visibility] duration-300 lg:hidden ${
+          mobileMenuOpen
+            ? 'visible opacity-100 pointer-events-auto'
+            : 'invisible opacity-0 pointer-events-none'
+        }`}
+      >
+        <ul className="flex flex-col items-center gap-6 sm:gap-8">
+          {NAV_LINKS.map((link, idx) => {
+            const isActive = activeSection === link.id;
+            return (
+              <li
+                key={link.id}
+                className={`transition-[transform,opacity] duration-300 ${
+                  mobileMenuOpen
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-5 opacity-0'
+                }`}
+                style={{
+                  transitionDelay: mobileMenuOpen ? `${idx * 45}ms` : '0ms'
+                }}
+              >
+                <a
+                  href={link.href}
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`block text-2xl sm:text-3xl font-black uppercase tracking-widest transition-colors duration-200 outline-none focus-visible:text-[var(--accent)] ${
+                    isActive
+                      ? 'text-[var(--accent)]'
+                      : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </>
   );
 };

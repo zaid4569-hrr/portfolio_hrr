@@ -1,16 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Sparkles, X, CheckCircle2, Layers, AlertTriangle } from 'lucide-react';
+import { ExternalLink, Layers, X, CheckCircle2, AlertTriangle, ArrowUpRight } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { isPlaceholder } from './TodoBadge';
 
-interface RadialRevealButtonProps {
+export interface RadialRevealButtonProps {
   label?: string;
+  icon?: React.ReactNode;
+  onClick?: () => void;
+  variant?: 'primary' | 'outline';
+  ariaLabel?: string;
   demoUrl?: string;
   repoUrl?: string;
-  projectTitle: string;
+  projectTitle?: string;
   projectSubtitle?: string;
-  projectDescription: string;
+  projectDescription?: string;
   problem?: string;
   architecture?: string;
   highlights?: string[];
@@ -19,10 +23,14 @@ interface RadialRevealButtonProps {
 }
 
 export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
-  label = 'Explore & Links',
+  label = 'Architecture',
+  icon,
+  onClick,
+  variant = 'outline',
+  ariaLabel,
   demoUrl,
   repoUrl,
-  projectTitle,
+  projectTitle = 'Project Architecture',
   projectSubtitle,
   projectDescription,
   problem,
@@ -54,32 +62,48 @@ export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
     });
   };
 
+  const handleClick = () => {
+    if (onClick) {
+      onClick();
+      return;
+    }
+    setIsOpen(true);
+  };
+
   const hasDemo = !isPlaceholder(demoUrl);
   const hasRepo = !isPlaceholder(repoUrl);
+
+  const baseVariantClasses =
+    variant === 'primary'
+      ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)] hover:bg-[var(--accent-hover)]'
+      : 'bg-[var(--bg-elevated)] text-[var(--text-primary)] border-[var(--border-strong)] hover:border-[var(--accent)]';
 
   return (
     <>
       <button
         ref={buttonRef}
         type="button"
+        aria-label={ariaLabel || label}
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={() => setIsOpen(true)}
-        className={`relative group overflow-hidden rounded-xl px-5 py-2.5 font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-white bg-slate-100 dark:bg-[#090D16] border border-slate-200 dark:border-slate-700 hover:border-emerald-500/60 transition-all duration-300 active:scale-95 ${className}`}
+        onClick={handleClick}
+        className={`relative group overflow-hidden rounded-full px-5 py-2.5 text-xs md:text-sm font-medium border transition-all duration-300 active:scale-95 cursor-pointer ${baseVariantClasses} ${className}`}
       >
         {isHovered && (
           <span
+            aria-hidden="true"
             className="absolute inset-0 pointer-events-none transition-opacity duration-300"
             style={{
-              background: `radial-gradient(160px circle at ${mousePos.x}px ${mousePos.y}px, rgba(16, 185, 129, 0.22), rgba(139, 92, 246, 0.14), transparent 70%)`
+              background: `radial-gradient(150px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.14), transparent 72%)`
             }}
           />
         )}
 
-        <span className="relative z-10 flex items-center justify-center gap-2">
-          <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+        <span className="relative z-10 inline-flex items-center justify-center gap-2">
+          {icon ?? <Layers className="w-3.5 h-3.5" />}
           <span>{label}</span>
+          <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </button>
 
@@ -89,30 +113,30 @@ export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby={`modal-title-${projectTitle}`}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
           >
             <div className="absolute inset-0" onClick={() => setIsOpen(false)} />
 
             <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
+              initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
+              exit={{ scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl"
+              className="relative z-10 w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 rounded-2xl bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-hairline)] shadow-2xl"
             >
-              <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b border-[var(--border-subtle)]">
                 <div>
-                  <span className="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+                  <span className="text-[11px] font-mono font-semibold text-[var(--text-subtle)] uppercase tracking-widest">
                     Project Architecture &amp; Brief
                   </span>
                   <h3
                     id={`modal-title-${projectTitle}`}
-                    className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1"
+                    className="font-display text-2xl font-bold text-[var(--text-primary)] mt-1"
                   >
                     {projectTitle}
                   </h3>
                   {projectSubtitle && (
-                    <p className="text-xs font-mono text-indigo-600 dark:text-violet-400 mt-0.5">
+                    <p className="text-xs font-mono text-[var(--text-muted)] mt-0.5">
                       {projectSubtitle}
                     </p>
                   )}
@@ -121,48 +145,50 @@ export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="p-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-lg hover:bg-[var(--bg-card-hover)] transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-5">
-                {projectDescription}
-              </p>
+              {projectDescription && (
+                <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-5">
+                  {projectDescription}
+                </p>
+              )}
 
               <div className="space-y-3 mb-5">
                 {problem && (
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">
+                  <div className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-primary)] mb-1">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       <span>Problem Statement</span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{problem}</p>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">{problem}</p>
                   </div>
                 )}
 
                 {architecture && (
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">
+                  <div className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-primary)] mb-1">
                       <Layers className="w-3.5 h-3.5" />
                       <span>Technical Architecture</span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{architecture}</p>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">{architecture}</p>
                   </div>
                 )}
               </div>
 
               {highlights.length > 0 && (
                 <div className="mb-5">
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                  <p className="text-xs font-mono text-[var(--text-subtle)] uppercase tracking-wider mb-2">
                     Key Highlights
                   </p>
-                  <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                  <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
                     {highlights.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -175,7 +201,7 @@ export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
                   {tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 text-[11px] font-mono rounded-full bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800"
+                      className="px-2.5 py-1 text-[11px] font-mono rounded-full bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
                     >
                       #{tag}
                     </span>
@@ -183,13 +209,13 @@ export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-subtle)]">
                 {hasDemo && (
                   <a
                     href={demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 rounded-xl transition-all"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-full transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>Live Demo</span>
@@ -201,7 +227,7 @@ export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
                     href={repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-white bg-slate-100 dark:bg-[#090D16] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl transition-all"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-strong)] rounded-full transition-colors"
                   >
                     <SiGithub className="w-4 h-4" />
                     <span>GitHub Repo</span>
@@ -209,8 +235,8 @@ export const RadialRevealButton: React.FC<RadialRevealButtonProps> = ({
                 )}
 
                 {!hasDemo && !hasRepo && (
-                  <div className="w-full py-2.5 px-4 text-xs text-center font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-slate-800 rounded-xl">
-                    Internal Lab Environment · Documentation Coming Soon
+                  <div className="w-full py-2.5 px-4 text-xs text-center font-mono text-[var(--text-muted)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-full">
+                    Internal Lab Environment
                   </div>
                 )}
               </div>

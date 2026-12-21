@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'black' | 'white';
 
 interface ThemeContextType {
   theme: Theme;
@@ -8,41 +8,26 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
-  toggleTheme: () => {}
+  theme: 'black',
+  toggleTheme: () => {},
 });
 
-const THEME_STORAGE_KEY = 'harshal_portfolio_theme';
-
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === 'light' || saved === 'dark') return saved;
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        return 'light';
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return 'dark';
-  });
+  // Always start on titanium black by default so dark background is preferred every time
+  const [theme, setTheme] = useState<Theme>('black');
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
+    if (theme === 'white') {
+      root.dataset.theme = 'white';
       root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // ignore storage errors
+    } else {
+      delete root.dataset.theme;
+      root.classList.add('dark');
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const toggleTheme = () => setTheme((prev) => (prev === 'black' ? 'white' : 'black'));
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

@@ -1,8 +1,32 @@
 @import "tailwindcss";
+@import "./styles/theme-white.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: dark;
+  --bg-primary: #050505;
+  --bg-elevated: #0a0a0c;
+  --bg-card: rgba(255, 255, 255, 0.045);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --bg-marquee: #030303;
+  --bg-nav-scrolled: rgba(5, 5, 5, 0.78);
+  --bg-mobile-menu: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-subtle: #6b7280;
+  --accent: #e8e6e0;
+  --accent-hover: #d8d5cc;
+  --accent-contrast: #050505;
+  --surface-lit: #d8d5cc;
+  --surface-lit-ink: #16150f;
+  --surface-lit-ink-soft: #2c2a22;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-hairline: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --chrome-from: #ffffff;
+  --chrome-via: #d1d5db;
+  --chrome-to: #1f2937;
 }
 
 html {
@@ -11,8 +35,8 @@ html {
 }
 
 body {
-  background-color: #07090F;
-  color: #F8FAFC;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
@@ -25,29 +49,20 @@ code, pre, .font-mono {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-.eits-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  font-size: clamp(2.5rem, 5.8vw, 5.25rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-}
-
-.eits-h2 {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-}
-
-.accent-text-gradient {
-  background: linear-gradient(90deg, #06B6D4 0%, #3B82F6 50%, #8B5CF6 100%);
+.chrome-text {
+  color: transparent;
+  background-clip: text;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(to bottom, var(--chrome-from), var(--chrome-via), var(--chrome-to));
 }
 
-/* Infinite Hero Marquee */
+.font-editorial-serif {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* Stack Marquee */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -57,14 +72,56 @@ code, pre, .font-mono {
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 32s linear infinite;
+.marquee-row {
+  --marquee-fade: 12%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--marquee-fade),
+    #000 calc(100% - var(--marquee-fade)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--marquee-fade),
+    #000 calc(100% - var(--marquee-fade)),
+    transparent 100%
+  );
 }
 
-.animate-marquee:hover {
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-duration, 50s) linear infinite var(--marquee-direction, normal);
+}
+
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+/* Status Dot Halo */
+@keyframes halo {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.animate-halo {
+  animation: halo 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Services Accordion Hairline */
+.service-row {
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 /* Custom Scrollbar */
@@ -73,23 +130,26 @@ code, pre, .font-mono {
 }
 
 ::-webkit-scrollbar-track {
-  background: #07090F;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: var(--border-hairline);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #06B6D4;
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .marquee-track {
+    animation: none;
+  }
+  .animate-halo {
     animation: none;
   }
 }

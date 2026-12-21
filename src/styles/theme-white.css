@@ -1,0 +1,27 @@
+html[data-theme="white"] {
+  color-scheme: light;
+  /* Pure Titanium White <-> Titanium Black exact polarity swap */
+  --bg-primary: #f5f5f3;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(5, 5, 5, 0.03);
+  --bg-card-hover: rgba(5, 5, 5, 0.07);
+  --bg-marquee: #ececea;
+  --bg-nav-scrolled: rgba(245, 245, 243, 0.88);
+  --bg-mobile-menu: #f5f5f3;
+  --text-primary: #050505;
+  --text-secondary: #1f1f22;
+  --text-muted: #45454a;
+  --text-subtle: #66666e;
+  --accent: #050505;
+  --accent-hover: #222226;
+  --accent-contrast: #f5f5f3;
+  --surface-lit: #050505;
+  --surface-lit-ink: #f5f5f3;
+  --surface-lit-ink-soft: #d4d4d8;
+  --border-subtle: rgba(5, 5, 5, 0.14);
+  --border-hairline: rgba(5, 5, 5, 0.24);
+  --border-strong: rgba(5, 5, 5, 0.42);
+  --chrome-from: #050505;
+  --chrome-via: #48484f;
+  --chrome-to: #b8b8be;
+}
