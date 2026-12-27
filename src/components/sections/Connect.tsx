@@ -40,58 +40,67 @@ export const Connect: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative min-h-[85vh] bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans flex flex-col justify-center overflow-hidden scroll-mt-20"
+      className="relative flex min-h-[85vh] scroll-mt-24 flex-col justify-center overflow-hidden bg-[var(--bg-primary)] font-sans text-[var(--text-primary)]"
     >
-      {/* Subtle monochrome architectural grid + scrim */}
+      {/* Blueprint grid + scrims */}
+      <div aria-hidden="true" className="blueprint-grid pointer-events-none absolute inset-0 z-0 opacity-70" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 opacity-[0.06] pointer-events-none"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
-          backgroundImage:
-            'linear-gradient(to right, var(--text-primary) 1px, transparent 1px), linear-gradient(to bottom, var(--text-primary) 1px, transparent 1px)',
-          backgroundSize: '44px 44px'
+          background:
+            'radial-gradient(ellipse 54% 56% at 82% 18%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 66%), radial-gradient(ellipse 40% 44% at 4% 96%, color-mix(in srgb, var(--accent-amber) 9%, transparent), transparent 64%)'
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            'linear-gradient(to bottom, var(--bg-primary) 0%, transparent 28%, transparent 72%, var(--bg-primary) 100%)'
+            'linear-gradient(to bottom, var(--bg-primary) 0%, transparent 22%, transparent 78%, var(--bg-primary) 100%)'
         }}
       />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-16 py-24 md:py-32">
-        <div className="w-full flex flex-col lg:flex-row gap-14 lg:gap-20 items-start lg:items-center">
+      <div className="relative z-10 mx-auto w-full max-w-[1560px] px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+        <div className="flex w-full flex-col items-start gap-12 lg:flex-row lg:items-center lg:gap-16">
           {/* Left column */}
-          <motion.div {...novaReveal} className="w-full lg:w-6/12 flex flex-col items-start">
-            <div className="mb-7">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] backdrop-blur-md px-3.5 py-1.5 text-[10px] md:text-[11px] uppercase tracking-[0.26em] text-[var(--text-secondary)]">
+          <motion.div {...novaReveal} className="flex w-full flex-col items-start lg:w-[54%]">
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.24em] text-[var(--text-secondary)] backdrop-blur-md md:text-[10px]">
                 <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 animate-halo" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="animate-halo absolute inline-flex h-full w-full rounded-full bg-[var(--accent)]" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 </span>
                 <span>{profile.availability}</span>
               </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[var(--text-subtle)]">
+                07 — Contact / Open channel
+              </span>
             </div>
 
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter mb-7 leading-[0.95]">
-              <span className="chrome-text block pb-[0.06em]">Get in touch</span>
+            <h2 className="text-[clamp(3.2rem,8.4vw,7.4rem)] font-black uppercase leading-[0.86] tracking-[-0.055em]">
+              <span className="chrome-text block">Let&rsquo;s</span>
+              <span className="block">
+                <span className="font-editorial-serif normal-case tracking-[-0.02em] text-[var(--text-secondary)]">
+                  talk
+                </span>
+                <span className="-ml-[0.06em] text-[var(--signal)]">.</span>
+              </span>
             </h2>
 
-            <p className="text-[var(--text-secondary)] text-base md:text-lg font-light leading-relaxed max-w-md">
+            <p className="mt-7 max-w-lg text-[15px] font-light leading-relaxed text-[var(--text-secondary)] md:text-lg">
               {profile.pitch}
             </p>
 
-            <div className="flex flex-wrap gap-3 mt-10">
+            <div className="mt-9 flex flex-wrap items-center gap-2.5">
               {emailAddress && (
                 <a
                   href={`mailto:${emailAddress}`}
-                  className="group px-6 py-3.5 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] text-sm font-medium inline-flex items-center gap-2.5 shadow-lg shadow-black/20 transition-colors duration-300 hover:bg-[var(--accent-hover)]"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--accent-contrast)] transition-colors duration-300 hover:bg-[var(--accent-hover)]"
                 >
                   <span>Send an email</span>
                   <Mail
-                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -100,9 +109,9 @@ export const Connect: React.FC = () => {
               <button
                 type="button"
                 onClick={() => downloadVCard(config)}
-                className="cursor-pointer px-6 py-3.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-primary)] text-sm inline-flex items-center gap-2.5 backdrop-blur-md transition-colors duration-300 hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] hover:border-[var(--accent)]"
+                className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[var(--border-hairline)] px-6 py-3.5 text-[13px] font-medium text-[var(--text-primary)] backdrop-blur-md transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <ContactRound className="w-4 h-4" aria-hidden="true" />
+                <ContactRound className="h-4 w-4" aria-hidden="true" />
                 <span>Save vCard (.vcf)</span>
               </button>
 
@@ -111,11 +120,11 @@ export const Connect: React.FC = () => {
                   href={socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group px-6 py-3.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-primary)] text-sm inline-flex items-center gap-2 backdrop-blur-md transition-colors duration-300 hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] hover:border-[var(--accent)]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] px-6 py-3.5 text-[13px] font-medium text-[var(--text-primary)] backdrop-blur-md transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   <span>LinkedIn</span>
                   <ArrowUpRight
-                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -123,24 +132,25 @@ export const Connect: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right column: 4-row bordered glass card */}
-          <motion.div {...novaReveal} className="w-full lg:w-6/12 flex lg:items-center">
-            <div className="w-full rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] backdrop-blur-xl shadow-[0_24px_70px_-20px_rgba(0,0,0,0.45)] overflow-hidden divide-y divide-[var(--border-subtle)]">
-              {/* Row 1: EMAIL */}
-              <div className="flex items-center justify-between gap-4 px-6 md:px-8 py-5 md:py-6 transition-colors duration-300 hover:bg-[var(--bg-card-hover)]">
+          {/* Right column: comms card */}
+          <motion.div {...novaReveal} className="flex w-full lg:w-[46%] lg:items-center">
+            <div className="w-full divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[0_30px_80px_-40px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+              {/* 01 — EMAIL */}
+              <div className="flex items-center justify-between gap-4 px-5 py-5 transition-colors duration-300 hover:bg-[var(--bg-card-hover)] sm:px-7 md:py-6">
                 <div className="min-w-0">
-                  <span className="block text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--text-subtle)] mb-2">
-                    EMAIL
+                  <span className="mb-2 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.28em] text-[var(--text-subtle)]">
+                    <span className="text-[var(--accent)]">01</span>
+                    <span>Email</span>
                   </span>
                   {emailAddress ? (
                     <a
                       href={`mailto:${emailAddress}`}
-                      className="block text-base md:text-lg tracking-wide text-[var(--text-primary)] hover:opacity-80 transition-opacity break-all"
+                      className="block break-all text-[15px] tracking-wide text-[var(--text-primary)] transition-opacity hover:opacity-75 md:text-lg"
                     >
                       {emailAddress}
                     </a>
                   ) : (
-                    <span className="block text-base md:text-lg text-[var(--text-muted)]">
+                    <span className="block text-[15px] text-[var(--text-muted)] md:text-lg">
                       Unavailable
                     </span>
                   )}
@@ -151,16 +161,20 @@ export const Connect: React.FC = () => {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="cursor-pointer shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-primary)]/40 text-[11px] font-mono text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition-colors"
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10.5px] transition-colors duration-300 ${
+                      copiedEmail
+                        ? 'border-[var(--accent)] text-[var(--accent)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-primary)]/40 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                    }`}
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                        <span className="text-emerald-400">Copied!</span>
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Copy</span>
                       </>
                     )}
@@ -168,41 +182,44 @@ export const Connect: React.FC = () => {
                 )}
               </div>
 
-              {/* Row 2: PHONE */}
+              {/* 02 — PHONE */}
               <a
                 href={profile.phone ? `tel:${profile.phone.replace(/\s+/g, '')}` : '#contact'}
-                className="group/row flex items-center justify-between gap-4 px-6 md:px-8 py-5 md:py-6 transition-colors duration-300 hover:bg-[var(--bg-card-hover)] outline-none focus-visible:bg-[var(--bg-card-hover)]"
+                className="group/row flex items-center justify-between gap-4 px-5 py-5 outline-none transition-colors duration-300 hover:bg-[var(--bg-card-hover)] focus-visible:bg-[var(--bg-card-hover)] sm:px-7 md:py-6"
               >
                 <span className="min-w-0">
-                  <span className="block text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--text-subtle)] mb-2">
-                    PHONE
+                  <span className="mb-2 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.28em] text-[var(--text-subtle)]">
+                    <span className="text-[var(--accent)]">02</span>
+                    <span>Phone</span>
                   </span>
-                  <span className="block text-base md:text-lg tracking-wide text-[var(--text-primary)]">
+                  <span className="block text-[15px] tracking-wide text-[var(--text-primary)] md:text-lg">
                     {profile.phone || 'By request'}
                   </span>
                 </span>
                 <ArrowUpRight
-                  className="w-4 h-4 shrink-0 text-[var(--text-muted)] opacity-60 transition-transform duration-300 group-hover/row:opacity-100 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5"
+                  className="h-4 w-4 shrink-0 text-[var(--text-muted)] opacity-60 transition-all duration-300 group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-hover/row:text-[var(--accent)] group-hover/row:opacity-100"
                   aria-hidden="true"
                 />
               </a>
 
-              {/* Row 3: BASED IN */}
-              <div className="px-6 md:px-8 py-5 md:py-6">
-                <span className="block text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--text-subtle)] mb-2">
-                  BASED IN
+              {/* 03 — BASED IN */}
+              <div className="px-5 py-5 sm:px-7 md:py-6">
+                <span className="mb-2 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.28em] text-[var(--text-subtle)]">
+                  <span className="text-[var(--accent)]">03</span>
+                  <span>Based in</span>
                 </span>
-                <span className="block text-base md:text-lg tracking-wide text-[var(--text-primary)]">
+                <span className="block text-[15px] tracking-wide text-[var(--text-primary)] md:text-lg">
                   {profile.location}
                 </span>
               </div>
 
-              {/* Row 4: ELSEWHERE */}
-              <div className="px-6 md:px-8 py-6 md:py-7">
-                <p className="text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--text-subtle)] mb-4">
-                  ELSEWHERE
+              {/* 04 — ELSEWHERE */}
+              <div className="px-5 py-5 sm:px-7 md:py-6">
+                <p className="mb-4 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.28em] text-[var(--text-subtle)]">
+                  <span className="text-[var(--accent)]">04</span>
+                  <span>Elsewhere</span>
                 </p>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {socialLinks.map((item) => {
                     const IconComponent = item.icon;
                     return (
@@ -213,9 +230,9 @@ export const Connect: React.FC = () => {
                         rel="noopener noreferrer"
                         aria-label={item.name}
                         title={item.name}
-                        className="w-11 h-11 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] flex items-center justify-center transition-colors duration-300 hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] hover:border-[var(--accent)]"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] md:h-11 md:w-11"
                       >
-                        <IconComponent className="w-4 h-4" aria-hidden="true" />
+                        <IconComponent className="h-4 w-4" aria-hidden="true" />
                       </a>
                     );
                   })}

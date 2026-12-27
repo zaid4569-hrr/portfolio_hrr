@@ -55,7 +55,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle?: string;
-  category: 'Cybersecurity' | '3D & Web' | 'Networking';
+  category: string;
   period?: string;
   description: string;
   problem?: string;

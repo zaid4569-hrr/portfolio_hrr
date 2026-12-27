@@ -128,12 +128,13 @@ export const HelloWorldGame: React.FC = () => {
     const scaleY = cssH / logicalH;
 
     const white = themeRef.current;
-    const bgColor = white ? '#f7f6f2' : '#050505';
-    const brickAliveColor = white ? '#111111' : '#e8e6e0';
-    const brickGhostColor = white ? 'rgba(17, 17, 17, 0.08)' : 'rgba(255, 255, 255, 0.08)';
-    const ballColor = white ? '#111111' : '#ffffff';
-    const paddleColor = white ? '#111111' : '#e8e6e0';
-    const guideColor = white ? 'rgba(17, 17, 17, 0.1)' : 'rgba(255, 255, 255, 0.1)';
+    // Ink & Bone palette — warm bone bricks, verdigris paddle, persimmon ball
+    const bgColor = white ? '#f3efe5' : '#0a0d09';
+    const brickAliveColor = white ? '#14170f' : '#ede8dc';
+    const brickGhostColor = white ? 'rgba(20, 23, 15, 0.08)' : 'rgba(237, 232, 220, 0.07)';
+    const ballColor = white ? '#b9491f' : '#e67347';
+    const paddleColor = white ? '#2f6653' : '#82b49c';
+    const guideColor = white ? 'rgba(20, 23, 15, 0.1)' : 'rgba(237, 232, 220, 0.1)';
 
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -172,9 +173,9 @@ export const HelloWorldGame: React.FC = () => {
     // Subtle overlay prompt when won or gameover
     const currentStatus = statusRef.current;
     if (currentStatus === 'won' || currentStatus === 'gameover') {
-      ctx.fillStyle = white ? 'rgba(247, 246, 242, 0.72)' : 'rgba(5, 5, 5, 0.72)';
+      ctx.fillStyle = white ? 'rgba(243, 239, 229, 0.82)' : 'rgba(8, 10, 7, 0.8)';
       ctx.fillRect(0, logicalH * 0.56, LOGICAL_WIDTH, logicalH * 0.24);
-      ctx.fillStyle = white ? '#111111' : '#ffffff';
+      ctx.fillStyle = white ? '#14170f' : '#ede8dc';
       ctx.font = '700 28px "Plus Jakarta Sans", Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -541,16 +542,68 @@ export const HelloWorldGame: React.FC = () => {
   return (
     <section
       id="play"
-      className="bg-[var(--bg-primary)] text-[var(--text-primary)] py-20 md:py-28 px-4 sm:px-6 md:px-16 scroll-mt-20"
+      className="relative scroll-mt-24 overflow-hidden bg-[var(--bg-primary)] px-5 py-20 text-[var(--text-primary)] sm:px-8 md:py-28 lg:px-12"
     >
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="inline-block pb-1 border-b-2 border-[var(--accent)] text-xs sm:text-sm font-medium tracking-wide text-[var(--text-secondary)]">
-            Break it if you can. It still ships.
+      {/* Atmosphere */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 46% 44% at 88% 10%, color-mix(in srgb, var(--signal) 9%, transparent), transparent 64%)'
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="mb-8 flex flex-col gap-6 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div>
+            <span className="eyebrow">06 — Play / Break it if you can</span>
+            <h2 className="mt-5 text-[clamp(2.4rem,6vw,5.2rem)] font-black uppercase leading-[0.88] tracking-[-0.05em]">
+              <span className="chrome-text block">Hello World</span>
+              <span className="block">
+                <span className="font-editorial-serif normal-case tracking-[-0.02em] text-[var(--text-secondary)]">
+                  arcade
+                </span>
+                <span className="text-[var(--signal)]">.</span>
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-xs text-sm font-light leading-relaxed text-[var(--text-muted)] md:pb-1 md:text-right">
+            Break it if you can. It still ships. Move the paddle, launch the ball, and clear every
+            brick in the headline.
           </p>
-          <p className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[var(--text-muted)] tabular-nums">
-            BRICKS: {remaining}/{TOTAL_BRICKS} · LIVES: {lives}
-          </p>
+        </div>
+
+        {/* Scoreboard */}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--text-muted)] tabular-nums">
+          <div className="flex items-center gap-4">
+            <span>
+              Bricks <span className="text-[var(--text-primary)]">{remaining}</span>/{TOTAL_BRICKS}
+            </span>
+            <span className="h-3 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
+            <span>
+              Lives <span className="text-[var(--accent)]">{lives}</span>
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${
+                status === 'playing' ? 'bg-[var(--accent)]' : 'bg-[var(--accent-amber)]'
+              }`}
+            />
+            {status === 'playing'
+              ? 'In play'
+              : status === 'paused'
+                ? 'Paused'
+                : status === 'won'
+                  ? 'Cleared'
+                  : status === 'gameover'
+                    ? 'Out of lives'
+                    : 'Ready'}
+          </span>
         </div>
 
         <div
@@ -565,7 +618,7 @@ export const HelloWorldGame: React.FC = () => {
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           style={{ touchAction: status === 'playing' || isDragging ? 'none' : 'pan-y' }}
-          className="relative w-full aspect-[16/10] sm:aspect-[16/9] select-none outline-none rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] cursor-pointer overflow-hidden"
+          className="relative aspect-[16/10] w-full cursor-pointer select-none overflow-hidden rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-primary)] shadow-[0_36px_80px_-44px_rgba(0,0,0,0.85)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] sm:aspect-[16/9] sm:rounded-[24px]"
         >
           <canvas ref={canvasRef} className="block w-full h-full" />
 
@@ -582,7 +635,7 @@ export const HelloWorldGame: React.FC = () => {
                 e.stopPropagation();
                 launchOrTogglePlay();
               }}
-              className="pointer-events-auto cursor-pointer inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2 bg-[var(--bg-primary)] border border-[var(--accent)]/60 text-[var(--accent)] text-[11px] sm:text-xs font-mono tracking-[0.24em] uppercase transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="pointer-events-auto inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] sm:px-5 sm:py-2.5 sm:text-xs"
             >
               {status === 'playing' ? (
                 <Pause className="w-3.5 h-3.5" aria-hidden="true" />
@@ -600,7 +653,7 @@ export const HelloWorldGame: React.FC = () => {
                 handleReset();
               }}
               aria-label="Reset game"
-              className="pointer-events-auto cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 bg-[var(--bg-primary)] border border-[var(--border-hairline)] text-[var(--text-muted)] text-[11px] sm:text-xs font-mono tracking-[0.2em] uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-primary)]/80 px-3.5 py-2 text-[10.5px] font-mono uppercase tracking-[0.18em] text-[var(--text-secondary)] backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-xs"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -652,7 +705,7 @@ export const HelloWorldGame: React.FC = () => {
           </button>
         </div>
 
-        <p className="mt-3 hidden sm:block text-[11px] font-mono tracking-[0.18em] uppercase text-[var(--text-subtle)]">
+        <p className="mt-4 hidden text-center font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--text-subtle)] sm:block">
           Move: Mouse / Touch / ← → · Launch / Pause: Space · Reset: R
         </p>
       </div>

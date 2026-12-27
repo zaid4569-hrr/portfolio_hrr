@@ -8,157 +8,6 @@ interface LaptopShowcaseMockupProps {
   index: number;
 }
 
-const ScreenPreviewOverlay: React.FC<{ project: ProjectItem }> = ({ project }) => {
-  if (project.id === 'netguard-ai') {
-    return (
-      <div className="relative z-10 flex flex-col justify-between h-full p-3 sm:p-4 text-white font-mono">
-        <div className="flex items-center justify-between border-b border-white/15 pb-2">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-white/70" />
-            <span className="w-2 h-2 rounded-full bg-white/40" />
-            <span className="w-2 h-2 rounded-full bg-white/25" />
-            <span className="ml-2 text-[9px] sm:text-[10px] tracking-wider uppercase text-white/80 truncate">
-              NetGuard AI · Compliance Audit
-            </span>
-          </div>
-          <span className="px-2 py-0.5 rounded-full bg-white text-black text-[9px] sm:text-[10px] font-bold">
-            94 / 100
-          </span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 my-2">
-          <div className="rounded bg-black/65 border border-white/15 p-2">
-            <p className="text-[8px] uppercase text-white/50">Cisco IOS</p>
-            <p className="text-[10px] sm:text-xs font-bold mt-0.5">18 / 19 PASS</p>
-          </div>
-          <div className="rounded bg-black/65 border border-white/15 p-2">
-            <p className="text-[8px] uppercase text-white/50">Juniper JunOS</p>
-            <p className="text-[10px] sm:text-xs font-bold mt-0.5">14 / 15 PASS</p>
-          </div>
-          <div className="rounded bg-black/65 border border-white/15 p-2">
-            <p className="text-[8px] uppercase text-white/50">Linux UFW</p>
-            <p className="text-[10px] sm:text-xs font-bold mt-0.5">12 / 12 PASS</p>
-          </div>
-        </div>
-
-        <div className="rounded bg-black/75 border border-white/20 p-2 sm:p-2.5 text-[9px] sm:text-[10px] space-y-1">
-          <div className="flex items-center justify-between text-white/90">
-            <span className="font-bold">[ACL-GAP] Gi0/1 INBOUND</span>
-            <span className="text-white/60">SIH 2026</span>
-          </div>
-          <p className="text-white/65 truncate">
-            permit ip any any -&gt; restrict subnet 10.24.0.0/16
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (project.id === 'space-mission-game') {
-    return (
-      <div className="relative z-10 flex flex-col justify-between h-full p-3 sm:p-4 text-white font-mono">
-        <div className="flex items-center justify-between border-b border-white/15 pb-2">
-          <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-white/85 truncate">
-            NASA Orbital Telemetry · Three.js
-          </span>
-          <span className="px-2 py-0.5 rounded-full border border-white/30 bg-black/60 text-[9px] uppercase">
-            2nd Place · HYPERTHON
-          </span>
-        </div>
-
-        <div className="relative flex-1 flex items-center justify-center overflow-hidden my-1">
-          <svg
-            viewBox="0 0 240 120"
-            className="w-full h-full max-h-[140px] opacity-85"
-            aria-hidden="true"
-          >
-            <ellipse
-              cx="120"
-              cy="60"
-              rx="96"
-              ry="38"
-              fill="none"
-              stroke="rgba(255,255,255,0.22)"
-              strokeDasharray="3 3"
-            />
-            <ellipse
-              cx="120"
-              cy="60"
-              rx="62"
-              ry="24"
-              fill="none"
-              stroke="rgba(255,255,255,0.38)"
-            />
-            <circle cx="120" cy="60" r="10" fill="#e8e6e0" />
-            <circle cx="182" cy="60" r="4.5" fill="#ffffff" />
-            <circle cx="52" cy="36" r="3.5" fill="#9ca3af" />
-          </svg>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 rounded bg-black/70 border border-white/15 p-2 text-[9px] sm:text-[10px]">
-          <div>
-            <span className="text-white/50 block text-[8px]">APOAPSIS</span>
-            <span>428.4 km</span>
-          </div>
-          <div>
-            <span className="text-white/50 block text-[8px]">VELOCITY</span>
-            <span>7.66 km/s</span>
-          </div>
-          <div>
-            <span className="text-white/50 block text-[8px]">TEAM</span>
-            <span>AstraNova</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (project.id === 'network-security-lab') {
-    return (
-      <div className="relative z-10 flex flex-col justify-between h-full p-3 sm:p-4 text-white font-mono">
-        <div className="flex items-center justify-between border-b border-white/15 pb-2">
-          <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-white/85 truncate">
-            Wazuh SIEM &amp; OSPF Area 0 Lab
-          </span>
-          <span className="px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9px]">
-            eth0 · LIVE
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 my-2 text-[9px] sm:text-[10px]">
-          <span className="px-2 py-1 rounded border border-white/25 bg-black/70">
-            Core-R1
-          </span>
-          <span className="flex-1 h-px bg-white/30" />
-          <span className="px-2 py-1 rounded border border-white/25 bg-black/70">
-            OSPF A0
-          </span>
-          <span className="flex-1 h-px bg-white/30" />
-          <span className="px-2 py-1 rounded border border-white/25 bg-black/70">
-            Wazuh SIEM
-          </span>
-        </div>
-
-        <div className="rounded bg-black/80 border border-white/20 p-2 sm:p-2.5 text-[9px] sm:text-[10px] space-y-1 text-white/80">
-          <p className="truncate">[ACL-DROP] 10.0.14.22 -&gt; 192.168.1.5:22</p>
-          <p className="truncate text-white/60">
-            [WIRESHARK] VLAN 10-&gt;20 SYN scan mitigated via Extended ACL
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative z-10 flex flex-col justify-between h-full p-4 text-white font-mono">
-      <span className="text-[10px] uppercase tracking-widest text-white/60">
-        {project.category}
-      </span>
-      <p className="text-lg font-bold tracking-tight">{project.title}</p>
-    </div>
-  );
-};
-
 export const LaptopShowcaseMockup: React.FC<LaptopShowcaseMockupProps> = ({
   project,
   variant,
@@ -172,7 +21,7 @@ export const LaptopShowcaseMockup: React.FC<LaptopShowcaseMockupProps> = ({
     offset: ['start end', 'end start']
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [-8, 8]);
   const isAngled = variant === 'angled';
 
   return (
@@ -181,12 +30,26 @@ export const LaptopShowcaseMockup: React.FC<LaptopShowcaseMockupProps> = ({
       data-testid={`project-laptop-${project.id}`}
       data-variant={variant}
       data-index={index}
-      className="relative w-full py-6 sm:py-8 px-3 sm:px-6 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] overflow-hidden"
+      className="relative w-full overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 pb-6 pt-4 sm:px-6 sm:pb-8"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.08),transparent_68%)]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 52% at 50% 38%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%)'
+        }}
       />
+
+      <div className="relative z-10 mb-4 flex items-center justify-between gap-3 px-1 font-mono text-[9px] uppercase tracking-[0.24em] text-[var(--text-subtle)]">
+        <span className="inline-flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          Fig. {String(index + 1).padStart(2, '0')} — {project.category}
+        </span>
+        <span className="hidden sm:inline">
+          {isAngled ? '3/4 view' : 'front view'} · Live build
+        </span>
+      </div>
 
       <div
         className={`relative mx-auto w-full max-w-[560px] transition-transform duration-700 ease-out ${
@@ -208,22 +71,35 @@ export const LaptopShowcaseMockup: React.FC<LaptopShowcaseMockupProps> = ({
             )}
           </div>
 
-          {/* 16:10 Screen */}
+          {/* 16:10 Screen — real screenshot of the live build */}
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-[#060608] border border-white/10">
-            {project.image && (
-              <motion.img
-                src={project.image}
-                alt={project.title}
-                decoding="async"
-                style={{ y: prefersReducedMotion ? 0 : parallaxY }}
-                className="absolute inset-0 w-full h-[116%] -top-[8%] object-cover grayscale contrast-125 opacity-30 transition-opacity duration-500 group-hover:opacity-40"
-              />
+            {project.image ? (
+              <>
+                <motion.img
+                  src={project.image}
+                  alt={`${project.title} — live interface screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ y: prefersReducedMotion ? 0 : parallaxY }}
+                  className="absolute inset-0 h-[108%] w-full -top-[4%] object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 shadow-[inset_0_0_50px_rgba(0,0,0,0.35)]"
+                />
+              </>
+            ) : (
+              <div className="relative z-10 flex h-full flex-col justify-between p-4 font-mono text-white">
+                <span className="text-[10px] uppercase tracking-widest text-white/60">
+                  {project.category}
+                </span>
+                <p className="text-lg font-bold tracking-tight">{project.title}</p>
+              </div>
             )}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/70"
-            />
-            <ScreenPreviewOverlay project={project} />
           </div>
         </div>
 

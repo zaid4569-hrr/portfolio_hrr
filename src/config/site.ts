@@ -203,7 +203,7 @@ export const siteConfig: SiteConfig = {
       tags: ["Python", "AI/ML", "Network Audit", "ACLs", "SIH 2026"],
       demoUrl: "https://netguard-ai-frontend.vercel.app/",
       repoUrl: "https://github.com/zaid4569-hrr/NetGuard-AI",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+      image: "/images/projects/netguard-ai.jpg",
       highlight: true,
       award: "SIH 2026 Project"
     },
@@ -226,30 +226,32 @@ export const siteConfig: SiteConfig = {
       tags: ["React", "Three.js / 3D", "NASA Data", "Astrophysics"],
       demoUrl: "https://space-simulation-topaz.vercel.app/",
       repoUrl: "https://github.com/zaid4569-hrr/Space-simulation",
-      image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80",
+      image: "/images/projects/space-simulation.jpg",
       highlight: true,
       award: "2nd Place · HYPERTHON 2026"
     },
     {
-      id: "network-security-lab",
-      title: "Network Security Lab",
-      subtitle: "Enterprise Topology, ACLs & Traffic Analysis",
-      category: "Networking",
-      period: "Ongoing",
+      id: "college-community",
+      title: "College Community",
+      subtitle: "Innovative Titans — Campus Tech Community, Events & Hackathon Platform (SRPCE)",
+      category: "Full-Stack",
+      period: "2026",
       description:
-        "Hands-on cybersecurity lab environment covering OSPF routing, Standard/Extended ACLs, Cisco Packet Tracer simulations, hardened Linux servers, and SIEM log analysis.",
+        "Community platform for Smt. Radhikatai Pandav College of Engineering's Innovative Titans — a single place for 500+ student innovators to discover hackathons, fests and workshops, register, and track campus tech activity.",
       problem:
-        "Bridging theoretical networking concepts with real-world defensive monitoring requires an isolated environment to simulate attacks, packet captures, and firewall enforcement.",
+        "Campus tech events were scattered across posters, PDFs and chat groups with no unified place for students to discover hackathons and workshops, register, or track their participation.",
       architecture:
-        "Segmented virtual lab combining Cisco Packet Tracer topologies, Kali Linux, and hardened Ubuntu targets monitored via Wireshark packet inspection and Wazuh SIEM telemetry.",
+        "React 19 + TypeScript + Vite front-end with Zod-validated forms, Clerk authentication (email + Google) and Supabase Postgres (events, registrations, contact messages, audit logs), wrapped in GSAP, Framer Motion and React Three Fiber visuals with Vercel SPA routing and security headers.",
       highlights: [
-        "Configured multi-area OSPF routing, VLAN segmentation, and firewall ACL policies",
-        "Traffic inspection & threat hunting using Wireshark, Nmap, and Wazuh SIEM"
+        "Event discovery with search, mode and category filters across 25+ hackathons, fests and workshops",
+        "Student dashboard, QR-based check-in and analytics for a 500+ member campus community"
       ],
-      tags: ["Packet Tracer", "OSPF", "Wireshark", "Kali Linux", "Wazuh"],
-      demoUrl: "TODO",
-      repoUrl: "TODO",
-      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+      tags: ["React 19", "TypeScript", "Supabase", "Clerk Auth", "GSAP", "Three.js"],
+      demoUrl: "https://innovative-titans-srpce.vercel.app/",
+      repoUrl: "https://github.com/zaid4569-hrr/College-Community-",
+      image: "/images/projects/college-community.jpg",
+      highlight: true,
+      award: "Campus Community Platform"
     }
   ],
 
